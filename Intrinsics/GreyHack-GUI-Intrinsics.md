@@ -20,13 +20,13 @@ Covers 23 registered intrinsics for Grey Hack windows, widgets, and events.
 
 Signatures below use the exact registered intrinsic names and parameter order. `self` is the receiver map, not an argument normally supplied in object-method syntax. Example method calls are illustrative: the provided class does not expose the maps that bind intrinsics to public GreyScript method names. In particular, `show`, `close`, and `remove` may be aliases.
 
-| Constraint | Limit |
+| Constraint | Limit UTF-16 |
 |---|---:|
-| Window title | 64 UTF-16 code units |
-| Widget ID | 1–32 UTF-16 code units |
-| Widget text (when `HasText` applies), or `set_text` | 4,000 UTF-16 code units |
+| Window title | 64 |
+| Widget ID | 1–32 |
+| Widget text (when `HasText` applies), or `set_text` | 4,000 |
 | Items in a list | 100 |
-| Length of each item | 64 UTF-16 code units |
+| Length of each item | 64 |
 | Default window size | 400 × 300 |
 | Default visible rows | 5 |
 
