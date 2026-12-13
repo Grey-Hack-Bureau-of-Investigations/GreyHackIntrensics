@@ -55,7 +55,6 @@
 | `val(self = 0)` | Number or null |
 | `values(self)` | List or receiver |
 | `wait(seconds = 1)` | Null |
-| `yield()` | Null |
 
 ## API reference
 
@@ -466,14 +465,6 @@ Map values copied into list; strings split into UTF-16 code units. List and othe
 
 
 Flushes pending output and waits via cancellable Task.Delay; accepted interval approximately 0.01–300 seconds, converted to integer milliseconds. Handles pending script stop. Outside limits throws.
-
-### `yield`
-
-**Signature:** `yield()`  
-**Returns:** Null  
-
-
-Sets VM yielding flag; does not specify a timed delay.
 
 ## Type-map bindings
 
