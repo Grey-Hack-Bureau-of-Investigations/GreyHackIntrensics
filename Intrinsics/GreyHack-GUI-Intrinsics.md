@@ -7,18 +7,20 @@ Covers 23 registered intrinsics for Grey Hack windows, widgets, and events.
 ## Contents
 
 - [Conventions and limits](#conventions-and-limits)
+  - [Widget capabilities](#widget-capabilities)
+  - [Widget values](#widget-values)
 - [Quick reference](#quick-reference)
 - [Window management](#window-management)
 - [Widget creation](#widget-creation)
 - [Widget updates](#widget-updates)
 - [Window lifecycle](#window-lifecycle)
 - [Event handling](#event-handling)
+  - [Event structure](#event-structure)
 - [Example application](#example-application)
-- [Unverified implementation details](#unverified-implementation-details)
 
 ## Conventions and limits
 
-Signatures below use the exact registered intrinsic names and parameter order. `self` is the receiver map, not an argument normally supplied in object-method syntax. Example method calls are illustrative: the provided class does not expose the maps that bind intrinsics to public GreyScript method names. In particular, `show`, `close`, and `remove` may be aliases.
+Signatures below use the exact registered intrinsic names and parameter order. `self` is the receiver map, not an argument normally supplied in object-method syntax. Examples use the registered names. Depending on the public object bindings, `show`, `close`, and `remove` may be aliases.
 
 Run each example on its own. Each creates its window and any widgets it needs before trying the operation. If your window or widget exposes the shorter names, use show, close, or remove in place of show_window, close_window, or remove_widget.
 
@@ -31,8 +33,55 @@ Run each example on its own. Each creates its window and any widgets it needs be
 | Length of each item | 64 |
 | Default window size | 400 × 300 |
 | Default visible rows | 5 |
+| Window width (clamped) | 200–1,600 |
+| Window height (clamped) | 120–1,000 |
+| Visible list/textarea rows (clamped) | 3–20 |
+| Widgets per window | 64 |
+| Value-reporting widgets per window | 32 |
+| Input/password value length | 256 |
+| Textarea value length | 2,000 |
+| Reserved input text capacity per window | 8,192 |
+| Total list items per window | 400 |
+| Combined widget captions and item text | 12,000 |
+| Pending events | 16 |
+| Event value entries | 32 |
+| Individual event value length | 2,000 |
+| Combined event value length | 8,256 |
 
-All `add_*` methods share `AddWidget`: a valid receiver map is needed, and `id` must be a nonempty string. Depending on `GuiState.HasText`, `HasItems`, `HasValue`, and `HasRows`, the helper validates additional arguments. Values are converted using `GuiState.RawValue`; a failed conversion returns an invalid-arguments string. The exact accepted value types and ranges are not visible. Item lists must contain only strings. Numeric rows are converted to integers. IDs exceeding the limit throw; invalid or empty IDs return an error string. ID uniqueness and parent compatibility are not established here.
+All `add_*` methods require a valid window or container and a nonempty string ID. IDs must be unique throughout the window, including nested widgets. Only rows and columns can contain children. Invalid parents return `null`; duplicate IDs and exceeded resource budgets throw runtime exceptions. Item lists must contain only strings. Numeric dimensions and rows are converted to integers before clamping.
+
+Only one window may be open per GUI state. Removing widgets releases their allocated capacity. Input capacity is reserved by widget type, not by current text length: each input/password reserves 256 units and each textarea reserves 2,000. For example, four textareas reserve 8,000 units, leaving insufficient capacity for a single-line input.
+
+### Widget capabilities
+
+| Widget | Text | Value | Items | Rows | Color | Enabled | Event values |
+|---|---|---|---|---|---|---|---|
+| Label | Yes | — | — | — | — | — | — |
+| Button | Yes | — | — | — | Yes | Yes | — |
+| Input | — | Yes | — | — | — | Yes | Yes |
+| Password | — | Yes | — | — | — | Yes | Yes |
+| TextArea | — | Yes | — | Yes | — | Yes | Yes |
+| Checkbox | Yes | Yes | — | — | — | Yes | Yes |
+| Dropdown | — | Yes | Yes | — | — | Yes | Yes |
+| List | — | Yes | Yes | Yes | — | Yes | Yes |
+| Progress | — | Yes | — | — | Yes | — | — |
+| Row | — | — | — | — | Yes | — | — |
+| Column | — | — | — | — | Yes | — | — |
+
+All widget types support `set_visible`. Only Row and Column support child widgets.
+
+### Widget values
+
+| Widget | Type | Accepted values |
+|---|---|---|
+| Input / Password | String | Up to 256 UTF-16 units; no CR or LF |
+| TextArea | String | Up to 2,000 UTF-16 units; multiline allowed |
+| Checkbox | Number | Converted to 0 or 1 using boolean conversion |
+| Dropdown | Number | Integer index 0 to item count minus 1; 0 if empty |
+| List | Number | Integer index 0 to item count minus 1; -1 for no selection |
+| Progress | Number | 0 through 1 inclusive |
+
+Invalid argument types can return an error string during creation; invalid values that pass type conversion throw a runtime exception. Progress values are not clamped.
 
 ### Error handling
 
@@ -87,7 +136,7 @@ create_window(title, width = 400, height = 300)
 
 **Returns:** Interpreter-provided window value; `null` if host data is unavailable.
 
-**Notes:** Invalid argument types return an error string; oversized title or pending SSH encryption configuration throws a runtime exception. Dimension bounds are not shown.
+**Notes:** Invalid argument types return an error string; oversized title or pending SSH encryption configuration throws a runtime exception. Dimensions are clamped to 200–1,600 wide and 120–1,000 high. Creating a second window before closing the first throws `create_window: a window is already open`.
 
 ```greyscript
 window = create_window("My App", 600, 400)
@@ -151,11 +200,11 @@ Adds a single-line input or password widget.
 add_input(self, id, value = "", isPassword = 0)
 ```
 
-**Parameters:** `value`: initial value, default string; `isPassword`: number interpreted as boolean (0 = normal input, 1 = password).
+**Parameters:** `value`: string, maximum 256 UTF-16 units, no CR/LF; `isPassword`: number interpreted as boolean (0 = normal input, 1 = password).
 
 **Returns:** Widget map or `null`.
 
-**Notes:** Non-numeric `isPassword` returns an error string. Password masking does not establish secure storage.
+**Notes:** Non-numeric `isPassword` returns an error string. Password masking does not establish secure storage. Password values are included as strings in event snapshots.
 
 ```greyscript
 window = create_window("Widget demo", 400, 300)
@@ -179,7 +228,7 @@ Adds a multiline text area.
 add_textarea(self, id, value = "", rows = 5)
 ```
 
-**Parameters:** `value`: initial value, default string; `rows`: number converted to integer.
+**Parameters:** `value`: string, maximum 2,000 UTF-16 units; `rows`: number converted to integer and clamped to 3–20.
 
 **Returns:** Widget map or `null`.
 
@@ -202,7 +251,7 @@ Adds a checkbox.
 add_checkbox(self, id, text = "", value = 0)
 ```
 
-**Parameters:** `text`: string; `value`: initial state, numeric default 0.
+**Parameters:** `text`: string; `value`: numeric state, converted to 0 or 1; default 0.
 
 **Returns:** Widget map or `null`.
 
@@ -229,7 +278,7 @@ add_dropdown(self, id, items = [], value = 0)
 
 **Returns:** Widget map or `null`.
 
-**Notes:** Index rules and out-of-range behavior are not shown.
+**Notes:** Selection is zero-based. An empty dropdown accepts index 0. Fractional or out-of-range indexes throw an invalid-value exception.
 
 ```greyscript
 window = create_window("Widget demo", 400, 300)
@@ -254,7 +303,7 @@ add_list(self, id, items = [], value = -1, rows = 5)
 
 **Returns:** Widget map or `null`.
 
-**Notes:** The meaning of -1 is not established by this file; it likely represents no selection.
+**Notes:** Use -1 for no selection, otherwise a zero-based integer item index. Visible rows are clamped to 3–20. All list controls combined may contain at most 400 items.
 
 ```greyscript
 window = create_window("Widget demo", 400, 300)
@@ -279,7 +328,7 @@ add_progress(self, id, value = 0)
 
 **Returns:** Widget map or `null`.
 
-**Notes:** Progress range and clamping are not shown.
+**Notes:** Accepts numbers from 0 to 1 inclusive; invalid values throw rather than clamp. Progress is excluded from event snapshots.
 
 ```greyscript
 window = create_window("Widget demo", 400, 300)
@@ -304,7 +353,7 @@ add_row(self, id)
 
 **Returns:** Widget map or `null`.
 
-**Notes:** Child nesting and layout behavior are delegated to the GUI implementation.
+**Notes:** May contain widgets and nested rows or columns. Child IDs must still be unique across the window.
 
 ```greyscript
 window = create_window("Widget demo", 400, 300)
@@ -329,7 +378,7 @@ add_column(self, id)
 
 **Returns:** Widget map or `null`.
 
-**Notes:** Child nesting and layout behavior are delegated to the GUI implementation.
+**Notes:** May contain widgets and nested rows or columns. Child IDs must still be unique across the window.
 
 ```greyscript
 window = create_window("Widget demo", 400, 300)
@@ -356,7 +405,7 @@ set_text(self, text)
 
 **Returns:** `true` on success; `null` if target is unavailable or update fails.
 
-**Notes:** Invalid text type returns an error string; oversized text throws.
+**Notes:** Only labels, buttons and checkboxes support text. Invalid text type returns an error string; unsupported targets, oversized text or exceeded window text budget throw.
 
 ```greyscript
 window = create_window("Widget demo", 400, 300)
@@ -379,9 +428,9 @@ Updates the target value.
 set_value(self, value)
 ```
 
-**Parameters:** `value`: forwarded to the GUI implementation; accepted types depend on target.
+**Parameters:** `value`: string for input/password/textarea; number for checkbox/dropdown/list/progress. See Widget values above.
 
-**Returns:** `true` on success; otherwise `null`.
+**Returns:** `true` on success; `null` for an unavailable widget. Unsupported widgets or invalid values throw.
 
 ```greyscript
 window = create_window("Widget demo", 400, 300)
@@ -408,7 +457,7 @@ set_items(self, items)
 
 **Returns:** `true` on success; otherwise `null`, or an error string for invalid list/type.
 
-**Notes:** Oversized list or item throws. Selection reset behavior is not shown.
+**Notes:** Only dropdowns and lists support items. Oversized lists/items, unsupported widgets or exceeded window budgets throw. Resets dropdown selection to 0 and list selection to -1.
 
 ```greyscript
 window = create_window("Widget demo", 400, 300)
@@ -435,7 +484,7 @@ set_enabled(self, enabled)
 
 **Returns:** `true` on success; otherwise `null`.
 
-**Notes:** Non-numeric argument returns an error string.
+**Notes:** Non-numeric argument returns an error string. Only buttons and value-reporting controls can be disabled; unsupported widgets throw. Disabled widgets cannot trigger events.
 
 ```greyscript
 window = create_window("Widget demo", 400, 300)
@@ -462,7 +511,7 @@ set_visible(self, visible)
 
 **Returns:** `true` on success; otherwise `null`.
 
-**Notes:** Non-numeric argument returns an error string.
+**Notes:** Non-numeric argument returns an error string. All widgets support visibility. Hiding a container also prevents events from its descendants.
 
 ```greyscript
 window = create_window("Widget demo", 400, 300)
@@ -485,23 +534,23 @@ Changes target color.
 set_color(self, color)
 ```
 
-**Parameters:** `color`: string forwarded to GUI implementation.
+**Parameters:** `color`: string in exact `#RRGGBB` hexadecimal format.
 
 **Returns:** `true` on success; otherwise `null`.
 
-**Notes:** Non-string argument returns an error string. Supported color formats are unknown. The example shows where a hex color string would go.
+**Notes:** Only buttons, progress bars, rows and columns support color. Non-string arguments return an error string; unsupported widgets or invalid colors throw. Named colors, short hex and alpha channels are not supported.
 
 ```greyscript
 window = create_window("Widget demo", 400, 300)
 if window == null then exit("Could not create window.")
 if typeof(window) == "string" then exit(window)
 
-label = window.add_label("status", "Ready")
-if label == null then exit("Could not create label.")
-if typeof(label) == "string" then exit(label)
+button = window.add_button("run", "Run")
+if button == null then exit("Could not create button.")
+if typeof(button) == "string" then exit(button)
 if window.show_window() != true then exit("Could not show window.")
 
-if label.set_color("#00FF00") != true then print("set_color failed.")
+if button.set_color("#00FF00") != true then print("set_color failed.")
 ```
 
 ### remove_widget
@@ -516,7 +565,7 @@ remove_widget(self)
 
 **Returns:** `true` on success; otherwise `null`.
 
-**Notes:** Receiver lookup uses the name `remove`; public method alias is unverified.
+**Notes:** Removing a row or column recursively removes all descendants and releases their resource budgets. `remove` may be the public alias.
 
 ```greyscript
 window = create_window("Widget demo", 400, 300)
@@ -543,7 +592,7 @@ get_value(self)
 
 **Returns:** GUI-provided value, or `null` if unavailable.
 
-**Notes:** Return type is widget-dependent; exact mapping is not shown.
+**Notes:** Returns a string for input/password/textarea, a number for checkbox/dropdown/list/progress, or `null` for widgets without values or unavailable widgets. User-entered values update the stored state when an event is consumed.
 
 ```greyscript
 window = create_window("Widget demo", 400, 300)
@@ -574,7 +623,7 @@ show_window(self)
 
 **Returns:** `true` on success; otherwise `null`.
 
-**Notes:** Receiver lookup uses `show`; public method alias is unverified.
+**Notes:** Repeated calls on the same valid window succeed without scheduling another show operation. `show` may be the public alias.
 
 ```greyscript
 window = create_window("Widget demo", 400, 300)
@@ -599,7 +648,7 @@ close_window(self)
 
 **Returns:** `true` on success; otherwise `null`.
 
-**Notes:** Receiver lookup uses `close`; public method alias is unverified.
+**Notes:** Removes the window and all its widget state and pending events. Existing handles become invalid. `close` may be the public alias.
 
 ```greyscript
 window = create_window("Widget demo", 400, 300)
@@ -613,12 +662,41 @@ if window.show_window() != true then exit("Could not show window.")
 
 // Click Done to generate an event. Any event will close this demo.
 event = window.wait_event()
-if event != null then
+if event != null and event.type != "close" then
     if window.close_window() != true then print("Could not close window.")
 end if
 ```
 
 ## Event handling
+
+### Event structure
+
+Both event methods return a map with the following fields when an event is available:
+
+| Key | Type | Description |
+|---|---|---|
+| `type` | String | Lowercase event type |
+| `id` | String / null | Triggering widget ID; null for close |
+| `values` | Map | Snapshot of all current value-reporting widgets keyed by ID |
+
+| Event type | Trigger |
+|---|---|
+| `click` | Button interaction |
+| `close` | Window closure |
+| `submit` | Single-line input or password submission |
+| `change` | Checkbox, dropdown or list change |
+
+```greyscript
+// Example event map
+{
+    "type": "click",
+    "id": "run",
+    "values": {"name": "Guest", "mode": 0}
+}
+```
+
+Events are queued FIFO, up to 16 pending. Events for an unshown window, mismatched window ID, full queue, or disabled/hidden triggering widget are ignored. Hidden ancestors also prevent events. Invalid widget values in an incoming event are ignored rather than replacing stored values. Snapshots contain all value-reporting widgets, including hidden or disabled widgets and passwords, but exclude progress bars. Consuming a close event removes the window after producing the snapshot.
+
 
 ### wait_event
 
@@ -632,7 +710,7 @@ wait_event(self)
 
 **Returns:** Event map or `null`.
 
-**Notes:** Requires host data; throws during pending SSH encryption configuration. Calls RemoveScriptLimit and ResetRouterCache before waiting. Blocking details and event fields are not shown.
+**Notes:** Requires host data; throws during pending SSH encryption configuration. Calls RemoveScriptLimit and ResetRouterCache before waiting. See Event structure below. Exact interpreter-level blocking and cancellation behavior is not established.
 
 ```greyscript
 window = create_window("Widget demo", 400, 300)
@@ -665,7 +743,7 @@ poll_event(self)
 
 **Returns:** Event map or `null`.
 
-**Notes:** Requires host data; throws during pending SSH encryption configuration. Exact polling behavior and event fields are not shown.
+**Notes:** Requires host data; throws during pending SSH encryption configuration. See Event structure below. Returns `null` when no event is available; exact interpreter-level synchronization is not established.
 
 ```greyscript
 window = create_window("Widget demo", 400, 300)
@@ -688,8 +766,6 @@ end if
 
 ## Example application
 
-This demo builds a form and updates its status label with the current name after the first GUI event. The event can come from any control.
-
 ```greyscript
 window = create_window("GUI Demo", 500, 350)
 if window == null then exit("Could not create window.")
@@ -707,30 +783,18 @@ if typeof(mode) == "string" then exit(mode)
 run = window.add_button("run", "Run")
 if run == null then exit("Could not create run.")
 if typeof(run) == "string" then exit(run)
-if window.show_window() != true then exit("Could not show window.")
 
-// Enter a name or interact with a control to generate an event.
-event = window.wait_event()
-if event != null then
-    currentName = name.get_value()
-    if currentName != null then
-        if status.set_text("Name: " + currentName) != true then print("Could not update the label.")
-    end if
-end if
+while true
+	if window.show() != true then exit("Could not show window.")
+	event = window.wait_event()
+	if event != null and event.type != "close" then
+    	currentName = event.values["name"]
+    	if currentName != null then
+        	if status.set_text("Name: " + currentName) != true then print("Could not update the label.")
+    	end if
+	end if
+end while
 ```
 
-Inspect the event map before implementing dispatch by widget ID or event type. No event keys can be confirmed from this source.
-
-## Unverified implementation details
-
-| Type or method | Information to verify |
-|---|---|
-| `GreyInterpreter.CreateGuiWindow` | Window object structure, dimension limits, method bindings |
-| `GreyInterpreter.AddGuiWidget` | Widget object structure, parent rules, duplicate IDs, nesting |
-| `GuiState.HasText`, `HasItems`, `HasValue`, `HasRows` | Exact widget properties |
-| `GuiState.RawValue` | Accepted value types, ranges, selection indexing |
-| GUI `GetValue`, `SetValue`, `SetItems` | Return types and mutation behavior |
-| GUI `SetColor` | Supported color formats and widget types |
-| GUI `SetText`, `SetEnabled`, `SetVisible` | Supported target types |
-| `GreyInterpreter.WaitGuiEvent`, `PollGuiEvent` | Event map keys, event types, blocking and closure behavior |
-| GUI map construction / intrinsic bindings | Actual method names, including `show`, `close`, `remove` |
+Use `event.type`, `event.id`, and `event.values` to dispatch events. 
+A close event invalidates the window and widget handles do not update widgets after consuming it.
