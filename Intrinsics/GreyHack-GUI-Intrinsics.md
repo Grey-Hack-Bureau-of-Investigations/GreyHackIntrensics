@@ -554,8 +554,6 @@ Inspect the event map before implementing dispatch by widget ID or event type. N
 
 ## Unverified implementation details
 
-The supplied file registers and validates the API, but delegates much of the actual GUI behavior. To complete the documentation, inspect these additional types or methods in the assembly:
-
 | Type or method | Information to verify |
 |---|---|
 | `GreyInterpreter.CreateGuiWindow` | Window object structure, dimension limits, method bindings |
@@ -567,5 +565,3 @@ The supplied file registers and validates the API, but delegates much of the act
 | GUI `SetText`, `SetEnabled`, `SetVisible` | Supported target types |
 | `GreyInterpreter.WaitGuiEvent`, `PollGuiEvent` | Event map keys, event types, blocking and closure behavior |
 | GUI map construction / intrinsic bindings | Actual method names, including `show`, `close`, `remove` |
-
-The limits and registered signatures in this reference are directly supported by the supplied class. This document does not claim to cover other Grey Hack intrinsic classes.
