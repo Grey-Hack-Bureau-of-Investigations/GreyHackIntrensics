@@ -20,6 +20,8 @@ Covers 23 registered intrinsics for Grey Hack windows, widgets, and events.
 
 Signatures below use the exact registered intrinsic names and parameter order. `self` is the receiver map, not an argument normally supplied in object-method syntax. Example method calls are illustrative: the provided class does not expose the maps that bind intrinsics to public GreyScript method names. In particular, `show`, `close`, and `remove` may be aliases.
 
+Run each example on its own. Each creates its window and any widgets it needs before trying the operation. If your window or widget exposes the shorter names, use show, close, or remove in place of show_window, close_window, or remove_widget.
+
 | Constraint | Limit UTF-16 |
 |---|---:|
 | Window title | 64 |
@@ -89,9 +91,9 @@ create_window(title, width = 400, height = 300)
 
 ```greyscript
 window = create_window("My App", 600, 400)
+if window == null then exit("Could not create window.")
+if typeof(window) == "string" then exit(window)
 ```
-
-
 
 ## Widget creation
 
@@ -108,10 +110,15 @@ add_label(self, id, text = "")
 **Returns:** Widget map or `null`.
 
 ```greyscript
+window = create_window("Widget demo", 400, 300)
+if window == null then exit("Could not create window.")
+if typeof(window) == "string" then exit(window)
+
 label = window.add_label("status", "Ready")
+if label == null then exit("Could not create label.")
+if typeof(label) == "string" then exit(label)
+if window.show_window() != true then exit("Could not show window.")
 ```
-
-
 
 ### add_button
 
@@ -126,10 +133,15 @@ add_button(self, id, text = "")
 **Returns:** Widget map or `null`.
 
 ```greyscript
+window = create_window("Widget demo", 400, 300)
+if window == null then exit("Could not create window.")
+if typeof(window) == "string" then exit(window)
+
 button = window.add_button("run", "Run")
+if button == null then exit("Could not create button.")
+if typeof(button) == "string" then exit(button)
+if window.show_window() != true then exit("Could not show window.")
 ```
-
-
 
 ### add_input
 
@@ -146,11 +158,18 @@ add_input(self, id, value = "", isPassword = 0)
 **Notes:** Non-numeric `isPassword` returns an error string. Password masking does not establish secure storage.
 
 ```greyscript
+window = create_window("Widget demo", 400, 300)
+if window == null then exit("Could not create window.")
+if typeof(window) == "string" then exit(window)
+
 input = window.add_input("name", "")
+if input == null then exit("Could not create input.")
+if typeof(input) == "string" then exit(input)
 password = window.add_input("password", "", 1)
+if password == null then exit("Could not create password.")
+if typeof(password) == "string" then exit(password)
+if window.show_window() != true then exit("Could not show window.")
 ```
-
-
 
 ### add_textarea
 
@@ -165,10 +184,15 @@ add_textarea(self, id, value = "", rows = 5)
 **Returns:** Widget map or `null`.
 
 ```greyscript
+window = create_window("Widget demo", 400, 300)
+if window == null then exit("Could not create window.")
+if typeof(window) == "string" then exit(window)
+
 area = window.add_textarea("notes", "", 8)
+if area == null then exit("Could not create area.")
+if typeof(area) == "string" then exit(area)
+if window.show_window() != true then exit("Could not show window.")
 ```
-
-
 
 ### add_checkbox
 
@@ -183,10 +207,15 @@ add_checkbox(self, id, text = "", value = 0)
 **Returns:** Widget map or `null`.
 
 ```greyscript
+window = create_window("Widget demo", 400, 300)
+if window == null then exit("Could not create window.")
+if typeof(window) == "string" then exit(window)
+
 check = window.add_checkbox("enabled", "Enabled", 1)
+if check == null then exit("Could not create check.")
+if typeof(check) == "string" then exit(check)
+if window.show_window() != true then exit("Could not show window.")
 ```
-
-
 
 ### add_dropdown
 
@@ -203,10 +232,15 @@ add_dropdown(self, id, items = [], value = 0)
 **Notes:** Index rules and out-of-range behavior are not shown.
 
 ```greyscript
+window = create_window("Widget demo", 400, 300)
+if window == null then exit("Could not create window.")
+if typeof(window) == "string" then exit(window)
+
 dropdown = window.add_dropdown("mode", ["Basic", "Advanced"], 0)
+if dropdown == null then exit("Could not create dropdown.")
+if typeof(dropdown) == "string" then exit(dropdown)
+if window.show_window() != true then exit("Could not show window.")
 ```
-
-
 
 ### add_list
 
@@ -223,10 +257,15 @@ add_list(self, id, items = [], value = -1, rows = 5)
 **Notes:** The meaning of -1 is not established by this file; it likely represents no selection.
 
 ```greyscript
+window = create_window("Widget demo", 400, 300)
+if window == null then exit("Could not create window.")
+if typeof(window) == "string" then exit(window)
+
 listbox = window.add_list("results", ["First", "Second"], -1, 6)
+if listbox == null then exit("Could not create listbox.")
+if typeof(listbox) == "string" then exit(listbox)
+if window.show_window() != true then exit("Could not show window.")
 ```
-
-
 
 ### add_progress
 
@@ -243,10 +282,15 @@ add_progress(self, id, value = 0)
 **Notes:** Progress range and clamping are not shown.
 
 ```greyscript
+window = create_window("Widget demo", 400, 300)
+if window == null then exit("Could not create window.")
+if typeof(window) == "string" then exit(window)
+
 progress = window.add_progress("progress", 0)
+if progress == null then exit("Could not create progress.")
+if typeof(progress) == "string" then exit(progress)
+if window.show_window() != true then exit("Could not show window.")
 ```
-
-
 
 ### add_row
 
@@ -263,10 +307,15 @@ add_row(self, id)
 **Notes:** Child nesting and layout behavior are delegated to the GUI implementation.
 
 ```greyscript
+window = create_window("Widget demo", 400, 300)
+if window == null then exit("Could not create window.")
+if typeof(window) == "string" then exit(window)
+
 row = window.add_row("actions")
+if row == null then exit("Could not create row.")
+if typeof(row) == "string" then exit(row)
+if window.show_window() != true then exit("Could not show window.")
 ```
-
-
 
 ### add_column
 
@@ -283,10 +332,15 @@ add_column(self, id)
 **Notes:** Child nesting and layout behavior are delegated to the GUI implementation.
 
 ```greyscript
+window = create_window("Widget demo", 400, 300)
+if window == null then exit("Could not create window.")
+if typeof(window) == "string" then exit(window)
+
 column = window.add_column("content")
+if column == null then exit("Could not create column.")
+if typeof(column) == "string" then exit(column)
+if window.show_window() != true then exit("Could not show window.")
 ```
-
-
 
 ## Widget updates
 
@@ -305,10 +359,17 @@ set_text(self, text)
 **Notes:** Invalid text type returns an error string; oversized text throws.
 
 ```greyscript
-label.set_text("Complete")
+window = create_window("Widget demo", 400, 300)
+if window == null then exit("Could not create window.")
+if typeof(window) == "string" then exit(window)
+
+label = window.add_label("status", "Ready")
+if label == null then exit("Could not create label.")
+if typeof(label) == "string" then exit(label)
+if window.show_window() != true then exit("Could not show window.")
+
+if label.set_text("Complete") != true then print("set_text failed.")
 ```
-
-
 
 ### set_value
 
@@ -323,10 +384,17 @@ set_value(self, value)
 **Returns:** `true` on success; otherwise `null`.
 
 ```greyscript
-input.set_value("New value")
+window = create_window("Widget demo", 400, 300)
+if window == null then exit("Could not create window.")
+if typeof(window) == "string" then exit(window)
+
+input = window.add_input("name", "Guest")
+if input == null then exit("Could not create input.")
+if typeof(input) == "string" then exit(input)
+if window.show_window() != true then exit("Could not show window.")
+
+if input.set_value("New value") != true then print("set_value failed.")
 ```
-
-
 
 ### set_items
 
@@ -343,10 +411,17 @@ set_items(self, items)
 **Notes:** Oversized list or item throws. Selection reset behavior is not shown.
 
 ```greyscript
-dropdown.set_items(["One", "Two"])
+window = create_window("Widget demo", 400, 300)
+if window == null then exit("Could not create window.")
+if typeof(window) == "string" then exit(window)
+
+dropdown = window.add_dropdown("mode", ["Basic", "Advanced"], 0)
+if dropdown == null then exit("Could not create dropdown.")
+if typeof(dropdown) == "string" then exit(dropdown)
+if window.show_window() != true then exit("Could not show window.")
+
+if dropdown.set_items(["One", "Two"]) != true then print("set_items failed.")
 ```
-
-
 
 ### set_enabled
 
@@ -363,10 +438,17 @@ set_enabled(self, enabled)
 **Notes:** Non-numeric argument returns an error string.
 
 ```greyscript
-button.set_enabled(0)
+window = create_window("Widget demo", 400, 300)
+if window == null then exit("Could not create window.")
+if typeof(window) == "string" then exit(window)
+
+button = window.add_button("run", "Run")
+if button == null then exit("Could not create button.")
+if typeof(button) == "string" then exit(button)
+if window.show_window() != true then exit("Could not show window.")
+
+if button.set_enabled(0) != true then print("set_enabled failed.")
 ```
-
-
 
 ### set_visible
 
@@ -383,10 +465,17 @@ set_visible(self, visible)
 **Notes:** Non-numeric argument returns an error string.
 
 ```greyscript
-label.set_visible(1)
+window = create_window("Widget demo", 400, 300)
+if window == null then exit("Could not create window.")
+if typeof(window) == "string" then exit(window)
+
+label = window.add_label("details", "Task details")
+if label == null then exit("Could not create label.")
+if typeof(label) == "string" then exit(label)
+if window.show_window() != true then exit("Could not show window.")
+
+if label.set_visible(0) != true then print("set_visible failed.")
 ```
-
-
 
 ### set_color
 
@@ -400,13 +489,20 @@ set_color(self, color)
 
 **Returns:** `true` on success; otherwise `null`.
 
-**Notes:** Non-string argument returns an error string. Supported color formats are unknown.
+**Notes:** Non-string argument returns an error string. Supported color formats are unknown. The example shows where a hex color string would go.
 
 ```greyscript
-label.set_color("#00FF00") // format unverified
+window = create_window("Widget demo", 400, 300)
+if window == null then exit("Could not create window.")
+if typeof(window) == "string" then exit(window)
+
+label = window.add_label("status", "Ready")
+if label == null then exit("Could not create label.")
+if typeof(label) == "string" then exit(label)
+if window.show_window() != true then exit("Could not show window.")
+
+if label.set_color("#00FF00") != true then print("set_color failed.")
 ```
-
-
 
 ### remove_widget
 
@@ -423,10 +519,17 @@ remove_widget(self)
 **Notes:** Receiver lookup uses the name `remove`; public method alias is unverified.
 
 ```greyscript
-label.remove_widget() // binding unverified
+window = create_window("Widget demo", 400, 300)
+if window == null then exit("Could not create window.")
+if typeof(window) == "string" then exit(window)
+
+label = window.add_label("status", "Loading...")
+if label == null then exit("Could not create label.")
+if typeof(label) == "string" then exit(label)
+if window.show_window() != true then exit("Could not show window.")
+
+if label.remove_widget() != true then print("remove_widget failed.")
 ```
-
-
 
 ### get_value
 
@@ -443,10 +546,19 @@ get_value(self)
 **Notes:** Return type is widget-dependent; exact mapping is not shown.
 
 ```greyscript
-value = input.get_value
+window = create_window("Widget demo", 400, 300)
+if window == null then exit("Could not create window.")
+if typeof(window) == "string" then exit(window)
+
+input = window.add_input("name", "Guest")
+if input == null then exit("Could not create input.")
+if typeof(input) == "string" then exit(input)
+if window.show_window() != true then exit("Could not show window.")
+
+// Read the current value, initially Guest.
+value = input.get_value()
+if value != null then print(value)
 ```
-
-
 
 ## Window lifecycle
 
@@ -465,10 +577,15 @@ show_window(self)
 **Notes:** Receiver lookup uses `show`; public method alias is unverified.
 
 ```greyscript
-window.show_window() // binding unverified
+window = create_window("Widget demo", 400, 300)
+if window == null then exit("Could not create window.")
+if typeof(window) == "string" then exit(window)
+
+label = window.add_label("welcome", "Welcome!")
+if label == null then exit("Could not create label.")
+if typeof(label) == "string" then exit(label)
+if window.show_window() != true then exit("Could not show window.")
 ```
-
-
 
 ### close_window
 
@@ -485,10 +602,21 @@ close_window(self)
 **Notes:** Receiver lookup uses `close`; public method alias is unverified.
 
 ```greyscript
-window.close_window() // binding unverified
+window = create_window("Widget demo", 400, 300)
+if window == null then exit("Could not create window.")
+if typeof(window) == "string" then exit(window)
+
+button = window.add_button("done", "Done")
+if button == null then exit("Could not create button.")
+if typeof(button) == "string" then exit(button)
+if window.show_window() != true then exit("Could not show window.")
+
+// Click Done to generate an event. Any event will close this demo.
+event = window.wait_event()
+if event != null then
+    if window.close_window() != true then print("Could not close window.")
+end if
 ```
-
-
 
 ## Event handling
 
@@ -507,10 +635,23 @@ wait_event(self)
 **Notes:** Requires host data; throws during pending SSH encryption configuration. Calls RemoveScriptLimit and ResetRouterCache before waiting. Blocking details and event fields are not shown.
 
 ```greyscript
-event = window.wait_event
+window = create_window("Widget demo", 400, 300)
+if window == null then exit("Could not create window.")
+if typeof(window) == "string" then exit(window)
+
+button = window.add_button("run", "Run")
+if button == null then exit("Could not create button.")
+if typeof(button) == "string" then exit(button)
+if window.show_window() != true then exit("Could not show window.")
+
+// Click Run to generate a GUI event.
+event = window.wait_event()
+if event != null then
+    print(event)
+else
+    print("No event returned.")
+end if
 ```
-
-
 
 ### poll_event
 
@@ -527,26 +668,54 @@ poll_event(self)
 **Notes:** Requires host data; throws during pending SSH encryption configuration. Exact polling behavior and event fields are not shown.
 
 ```greyscript
-event = window.poll_event
+window = create_window("Widget demo", 400, 300)
+if window == null then exit("Could not create window.")
+if typeof(window) == "string" then exit(window)
+
+button = window.add_button("run", "Run")
+if button == null then exit("Could not create button.")
+if typeof(button) == "string" then exit(button)
+if window.show_window() != true then exit("Could not show window.")
+
+// Check once for an event that is already queued.
+event = window.poll_event()
+if event != null then
+    print(event)
+else
+    print("No event returned.")
+end if
 ```
-
-
 
 ## Example application
 
-Illustrative GreyScript example using registered names as method names. Verify the receiver bindings in the game before use. This example does not assume any event-map keys.
+This demo builds a form and updates its status label with the current name after the first GUI event. The event can come from any control.
 
 ```greyscript
 window = create_window("GUI Demo", 500, 350)
-status = window.add_label("status", "Ready")
-name = window.add_input("name", "")
-mode = window.add_dropdown("mode", ["Basic", "Advanced"], 0)
-run = window.add_button("run", "Run")
-window.show_window() // may be exposed as show
+if window == null then exit("Could not create window.")
+if typeof(window) == "string" then exit(window)
 
-event = window.wait_event
+status = window.add_label("status", "Ready")
+if status == null then exit("Could not create status.")
+if typeof(status) == "string" then exit(status)
+name = window.add_input("name", "")
+if name == null then exit("Could not create name.")
+if typeof(name) == "string" then exit(name)
+mode = window.add_dropdown("mode", ["Basic", "Advanced"], 0)
+if mode == null then exit("Could not create mode.")
+if typeof(mode) == "string" then exit(mode)
+run = window.add_button("run", "Run")
+if run == null then exit("Could not create run.")
+if typeof(run) == "string" then exit(run)
+if window.show_window() != true then exit("Could not show window.")
+
+// Enter a name or interact with a control to generate an event.
+event = window.wait_event()
 if event != null then
-    print(event)
+    currentName = name.get_value()
+    if currentName != null then
+        if status.set_text("Name: " + currentName) != true then print("Could not update the label.")
+    end if
 end if
 ```
 
