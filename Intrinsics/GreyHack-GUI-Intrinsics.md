@@ -91,7 +91,7 @@ create_window(title, width = 400, height = 300)
 window = create_window("My App", 600, 400)
 ```
 
-*Source: supplied `GuiIntrinsics`, lines 23–42.*
+
 
 ## Widget creation
 
@@ -111,7 +111,7 @@ add_label(self, id, text = "")
 label = window.add_label("status", "Ready")
 ```
 
-*Source: supplied `GuiIntrinsics`, lines 44–48.*
+
 
 ### add_button
 
@@ -129,7 +129,7 @@ add_button(self, id, text = "")
 button = window.add_button("run", "Run")
 ```
 
-*Source: supplied `GuiIntrinsics`, lines 49–53.*
+
 
 ### add_input
 
@@ -150,7 +150,7 @@ input = window.add_input("name", "")
 password = window.add_input("password", "", 1)
 ```
 
-*Source: supplied `GuiIntrinsics`, lines 54–59.*
+
 
 ### add_textarea
 
@@ -168,7 +168,7 @@ add_textarea(self, id, value = "", rows = 5)
 area = window.add_textarea("notes", "", 8)
 ```
 
-*Source: supplied `GuiIntrinsics`, lines 60–65.*
+
 
 ### add_checkbox
 
@@ -186,7 +186,7 @@ add_checkbox(self, id, text = "", value = 0)
 check = window.add_checkbox("enabled", "Enabled", 1)
 ```
 
-*Source: supplied `GuiIntrinsics`, lines 66–71.*
+
 
 ### add_dropdown
 
@@ -206,7 +206,7 @@ add_dropdown(self, id, items = [], value = 0)
 dropdown = window.add_dropdown("mode", ["Basic", "Advanced"], 0)
 ```
 
-*Source: supplied `GuiIntrinsics`, lines 72–77.*
+
 
 ### add_list
 
@@ -226,7 +226,7 @@ add_list(self, id, items = [], value = -1, rows = 5)
 listbox = window.add_list("results", ["First", "Second"], -1, 6)
 ```
 
-*Source: supplied `GuiIntrinsics`, lines 78–84.*
+
 
 ### add_progress
 
@@ -246,7 +246,7 @@ add_progress(self, id, value = 0)
 progress = window.add_progress("progress", 0)
 ```
 
-*Source: supplied `GuiIntrinsics`, lines 85–89.*
+
 
 ### add_row
 
@@ -266,7 +266,7 @@ add_row(self, id)
 row = window.add_row("actions")
 ```
 
-*Source: supplied `GuiIntrinsics`, lines 90–93.*
+
 
 ### add_column
 
@@ -286,7 +286,7 @@ add_column(self, id)
 column = window.add_column("content")
 ```
 
-*Source: supplied `GuiIntrinsics`, lines 94–97.*
+
 
 ## Widget updates
 
@@ -308,7 +308,7 @@ set_text(self, text)
 label.set_text("Complete")
 ```
 
-*Source: supplied `GuiIntrinsics`, lines 98–111.*
+
 
 ### set_value
 
@@ -326,7 +326,7 @@ set_value(self, value)
 input.set_value("New value")
 ```
 
-*Source: supplied `GuiIntrinsics`, lines 112–119.*
+
 
 ### set_items
 
@@ -346,7 +346,7 @@ set_items(self, items)
 dropdown.set_items(["One", "Two"])
 ```
 
-*Source: supplied `GuiIntrinsics`, lines 120–132.*
+
 
 ### set_enabled
 
@@ -366,7 +366,7 @@ set_enabled(self, enabled)
 button.set_enabled(0)
 ```
 
-*Source: supplied `GuiIntrinsics`, lines 133–144.*
+
 
 ### set_visible
 
@@ -386,7 +386,7 @@ set_visible(self, visible)
 label.set_visible(1)
 ```
 
-*Source: supplied `GuiIntrinsics`, lines 145–156.*
+
 
 ### set_color
 
@@ -406,7 +406,7 @@ set_color(self, color)
 label.set_color("#00FF00") // format unverified
 ```
 
-*Source: supplied `GuiIntrinsics`, lines 157–168.*
+
 
 ### remove_widget
 
@@ -426,7 +426,7 @@ remove_widget(self)
 label.remove_widget() // binding unverified
 ```
 
-*Source: supplied `GuiIntrinsics`, lines 169–175.*
+
 
 ### get_value
 
@@ -446,7 +446,7 @@ get_value(self)
 value = input.get_value
 ```
 
-*Source: supplied `GuiIntrinsics`, lines 176–185.*
+
 
 ## Window lifecycle
 
@@ -468,7 +468,7 @@ show_window(self)
 window.show_window() // binding unverified
 ```
 
-*Source: supplied `GuiIntrinsics`, lines 186–192.*
+
 
 ### close_window
 
@@ -488,7 +488,7 @@ close_window(self)
 window.close_window() // binding unverified
 ```
 
-*Source: supplied `GuiIntrinsics`, lines 193–199.*
+
 
 ## Event handling
 
@@ -510,7 +510,7 @@ wait_event(self)
 event = window.wait_event
 ```
 
-*Source: supplied `GuiIntrinsics`, lines 200–217.*
+
 
 ### poll_event
 
@@ -530,7 +530,7 @@ poll_event(self)
 event = window.poll_event
 ```
 
-*Source: supplied `GuiIntrinsics`, lines 218–233.*
+
 
 ## Example application
 
