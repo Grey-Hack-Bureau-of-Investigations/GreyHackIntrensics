@@ -470,13 +470,28 @@ Flushes pending output and waits via cancellable Task.Delay; accepted interval a
 
 Each type accessor lazily copies its initial map into the current VM. The following bindings are explicit in the source.
 
-| Type map | Built-in methods |
-|---|---|
-| `funcRef` | None |
-| `list` | `hasIndex`, `indexes`, `indexOf`, `insert`, `join`, `len`, `pop`, `pull`, `push`, `shuffle`, `sort`, `sum`, `remove`, `replace`, `values`, `reverse` |
-| `string` | `hasIndex`, `indexes`, `indexOf`, `insert`, `code`, `len`, `lower`, `val`, `remove`, `replace` → `replace_regex`, `split`, `upper`, `values`, `to_int`, `trim`, `lastIndexOf`, `is_match`, `matches` |
-| `map` | `hasIndex`, `indexes`, `indexOf`, `len`, `pop`, `push`, `pull`, `shuffle`, `sum`, `remove`, `replace`, `values` |
-| `number` | None |
+
+
+### `funcRef` 
+**Built-in methods:**
+> `none `
+
+
+### `list` 
+**Built-in methods:**
+>`hasIndex`, `indexes`, `indexOf`, `insert`, `join`, `len`, `pop`, `pull`, `push`, `shuffle`, `sort`, `sum`, `remove`, `replace`, `values`, `reverse`
+
+### `string`
+**Built-in methods:** 
+>`hasIndex`, `indexes`, `indexOf`, `insert`, `code`, `len`, `lower`, `val`, `remove`, `replace`, `replace_regex`, `split`, `upper`, `values`, `to_int`, `trim`, `lastIndexOf`, `is_match`, `matches` 
+
+### `map` 
+**Built-in methods:**  
+>`hasIndex`, `indexes`, `indexOf`, `len`, `pop`, `push`, `pull`, `shuffle`, `sum`, `remove`, `replace`, `values` 
+
+### `number`
+**Built-in methods:**
+>`none`
 
 ## Grey Hack extensions
 
