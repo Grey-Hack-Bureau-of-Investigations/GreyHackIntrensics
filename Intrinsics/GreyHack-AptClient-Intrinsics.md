@@ -1,12 +1,14 @@
 # Grey Hack — AptClient Intrinsics API Reference
 
-> Source: decompiled `AptClientIntrinsics` in `Assembly-CSharp.dll`, MVID `1F75A0BD-AD84-4615-9AF1-B8AF38F95011`. All operations refer to the Grey Hack game simulation.
-
 ## Overview
 
-Valid apt client helper and accessible computer. Network required explicitly for check_upgrade, install and update; local cache/source operations do not explicitly check it. Official package paths exclude metaxploit.so, crypto.so and librshell.so.
+Package operations require a valid AptClient helper and access to its computer. `check_upgrade`, `install`, and `update` explicitly require a network connection. Local cache and source operations have no explicit network check.
 
-**Conventions:** Signatures use the registered intrinsic names and omit the implicit `self` receiver (a `GreyMap` handle). Object creation and public aliases are not established by these classes. Examples assume a valid pre-existing `obj` and are illustrative, not tested. `null` is a possible invalid-receiver/argument result unless otherwise noted; exceptions from delegated calls may also occur. Error strings are not Boolean success values.
+Official package paths exclude `metaxploit.so`, `crypto.so`, and `librshell.so`.
+
+Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Examples use an existing valid `obj`. Object creation and public aliases are outside the scope of this reference.
+
+Invalid receivers or arguments may return `null`. Delegated calls can throw exceptions. Check each method's return values to interpret error strings.
 
 ## Quick reference
 
@@ -61,7 +63,6 @@ result = obj.check_upgrade("/lib/libssh.so")
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 1766.
 
 ## 2. `install`
 
@@ -94,7 +95,6 @@ obj.install(package, custom_path = "")
 - `permission denied`
 - `apt folder content does not exist in the server`
 
-**Source:** combined upload, registration beginning at line 1864.
 
 ## 3. `add_repo`
 
@@ -122,7 +122,6 @@ obj.add_repo(repository, port = 1542)
 - `/etc/apt/sources.txt cannot be a binary file`
 - `/etc/apt/sources.txt content is malformed.`
 
-**Source:** combined upload, registration beginning at line 1984.
 
 ## 4. `del_repo`
 
@@ -149,7 +148,6 @@ obj.del_repo(repository)
 - `/etc/apt/sources.txt cannot be a binary file`
 - `/etc/apt/sources.txt content is malformed.`
 
-**Source:** combined upload, registration beginning at line 2024.
 
 ## 5. `update`
 
@@ -175,7 +173,6 @@ No explicit arguments.
 - `Updating: `
 - `/etc/apt/sources.txt content is malformed`
 
-**Source:** combined upload, registration beginning at line 2060.
 
 ## 6. `search`
 
@@ -209,7 +206,6 @@ result = obj.search("ssh")
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 2154.
 
 ## 7. `show`
 
@@ -243,4 +239,3 @@ result = obj.show("official_server")
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 2212.

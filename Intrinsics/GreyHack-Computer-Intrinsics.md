@@ -1,10 +1,12 @@
 # Grey Hack — Computer Intrinsics API Reference
 
-**Source:** `ComputerIntrinsics` in `Assembly-CSharp.dll`  
-**Registered intrinsics:** 23  
-**Assembly MVID:** `1F75A0BD-AD84-4615-9AF1-B8AF38F95011`
+**Registered intrinsics:** 23
 
-This reference describes the Grey Hack simulation, not real-world operating systems. Signatures use registered intrinsic names. `self` denotes the receiver where applicable; public aliases and object binding are not established by this file. Examples are illustrative and untested. Delegated return values and validation are not assumed. Numeric flags are represented as numbers in the registration.
+## Overview
+
+This reference covers the registered intrinsic names used in Grey Hack. Where applicable, `self` is the receiver. Numeric flags are registered as numbers.
+
+Public aliases and object binding are outside the scope of this reference. Delegated calls may define additional validation and return behavior.
 
 ## Quick reference
 
@@ -38,7 +40,6 @@ This reference describes the Grey Hack simulation, not real-world operating syst
 
 List port objects.
 
-**Source:** uploaded text, starting at line 2376.
 
 **Signature**
 
@@ -71,7 +72,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Check network connectivity.
 
-**Source:** uploaded text, starting at line 2399.
 
 **Signature**
 
@@ -102,7 +102,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return machine name.
 
-**Source:** uploaded text, starting at line 2410.
 
 **Signature**
 
@@ -134,7 +133,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Reboot computer.
 
-**Source:** uploaded text, starting at line 2423.
 
 **Signature**
 
@@ -184,7 +182,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return active network card.
 
-**Source:** uploaded text, starting at line 2475.
 
 **Signature**
 
@@ -216,7 +213,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return gateway.
 
-**Source:** uploaded text, starting at line 2488.
 
 **Signature**
 
@@ -248,7 +244,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return formatted process listing.
 
-**Source:** uploaded text, starting at line 2501.
 
 **Signature**
 
@@ -284,7 +279,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Close a process by PID.
 
-**Source:** uploaded text, starting at line 2538.
 
 **Signature**
 
@@ -330,7 +324,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return LAN IP.
 
-**Source:** uploaded text, starting at line 2583.
 
 **Signature**
 
@@ -362,7 +355,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return public IP.
 
-**Source:** uploaded text, starting at line 2596.
 
 **Signature**
 
@@ -394,7 +386,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Get filesystem resource handle.
 
-**Source:** uploaded text, starting at line 2609.
 
 **Signature**
 
@@ -433,7 +424,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Change user password.
 
-**Source:** uploaded text, starting at line 2639.
 
 **Signature**
 
@@ -483,7 +473,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return user groups.
 
-**Source:** uploaded text, starting at line 2678.
 
 **Signature**
 
@@ -520,7 +509,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Add user to group.
 
-**Source:** uploaded text, starting at line 2704.
 
 **Signature**
 
@@ -572,7 +560,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Remove user from group.
 
-**Source:** uploaded text, starting at line 2741.
 
 **Signature**
 
@@ -620,7 +607,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Create user.
 
-**Source:** uploaded text, starting at line 2770.
 
 **Signature**
 
@@ -674,7 +660,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Delete user.
 
-**Source:** uploaded text, starting at line 2816.
 
 **Signature**
 
@@ -728,7 +713,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return network device listing.
 
-**Source:** uploaded text, starting at line 2860.
 
 **Signature**
 
@@ -761,7 +745,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 List visible wireless networks.
 
-**Source:** uploaded text, starting at line 2894.
 
 **Signature**
 
@@ -801,7 +784,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Connect wireless interface.
 
-**Source:** uploaded text, starting at line 2935.
 
 **Signature**
 
@@ -863,7 +845,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Configure Ethernet connection.
 
-**Source:** uploaded text, starting at line 3004.
 
 **Signature**
 
@@ -924,7 +905,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Create a file.
 
-**Source:** uploaded text, starting at line 3060.
 
 **Signature**
 
@@ -974,7 +954,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Create a folder.
 
-**Source:** uploaded text, starting at line 3105.
 
 **Signature**
 

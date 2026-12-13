@@ -1,12 +1,12 @@
 # Grey Hack — Blockchain Intrinsics API Reference
 
-> Source: decompiled `BlockchainIntrinsics` in `Assembly-CSharp.dll`, MVID `1F75A0BD-AD84-4615-9AF1-B8AF38F95011`. All operations refer to the Grey Hack game simulation.
-
 ## Overview
 
-Valid blockchain library helper, accessible computer and active network.
+Blockchain operations require a valid blockchain library helper, access to its computer, and an active network connection.
 
-**Conventions:** Signatures use the registered intrinsic names and omit the implicit `self` receiver (a `GreyMap` handle). Object creation and public aliases are not established by these classes. Examples assume a valid pre-existing `obj` and are illustrative, not tested. `null` is a possible invalid-receiver/argument result unless otherwise noted; exceptions from delegated calls may also occur. Error strings are not Boolean success values.
+Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Examples use an existing valid `obj`. Object creation and public aliases are outside the scope of this reference.
+
+Invalid receivers or arguments may return `null`. Delegated calls can throw exceptions. Check each method's return values to interpret error strings.
 
 ## Quick reference
 
@@ -52,7 +52,6 @@ obj.delete_coin(coinName, user, password)
 - `Unknown error: Unable to access to local computer`
 - `delete_coin: No internet access.`
 
-**Source:** combined upload, registration beginning at line 1279.
 
 ## 2. `get_coin`
 
@@ -87,7 +86,6 @@ result = obj.get_coin("examplecoin", "user", "password")
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 1309.
 
 ## 3. `get_coin_name`
 
@@ -115,7 +113,6 @@ obj.get_coin_name(user, password)
 - `get_coin_name: No currency has been found`
 - `get_coin_name: Incorrect user/password`
 
-**Source:** combined upload, registration beginning at line 1343.
 
 ## 4. `coin_price`
 
@@ -141,7 +138,6 @@ obj.coin_price(coinName)
 - `coin_price: No internet access.`
 - `coin_price: Coin does not exist.`
 
-**Source:** combined upload, registration beginning at line 1370.
 
 ## 5. `show_history`
 
@@ -166,7 +162,6 @@ obj.show_history(coinName)
 - `Unknown error: Unable to access to local computer`
 - `show_history: No internet access.`
 
-**Source:** combined upload, registration beginning at line 1391.
 
 ## 6. `amount_mined`
 
@@ -192,7 +187,6 @@ obj.amount_mined(coinName)
 - `amount_mined: No internet access.`
 - `amount_mined: Coin does not exist.`
 
-**Source:** combined upload, registration beginning at line 1409.
 
 ## 7. `login_wallet`
 
@@ -219,7 +213,6 @@ obj.login_wallet(user, password)
 - `login_wallet: No internet access.`
 - `login_wallet: Account not found or incorrect password`
 
-**Source:** combined upload, registration beginning at line 1429.
 
 ## 8. `create_wallet`
 
@@ -248,4 +241,3 @@ obj.create_wallet(user, password)
 - `create_wallet: name and password cannot exceed the 16 character limit.`
 - `Error: It is necessary to have a bank account to be able to create a wallet.`
 
-**Source:** combined upload, registration beginning at line 1452.

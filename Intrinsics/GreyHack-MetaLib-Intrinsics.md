@@ -1,12 +1,12 @@
 # Grey Hack — MetaLib Intrinsics API Reference
 
-> Source: decompiled `MetaLibIntrinsics` in `Assembly-CSharp.dll`, MVID `1F75A0BD-AD84-4615-9AF1-B8AF38F95011`. All operations refer to the Grey Hack game simulation.
-
 ## Overview
 
-Valid MetaLib helper and accessible underlying file where needed; these methods do not share one CheckStatus routine.
+MetaLib operations require a valid MetaLib helper. Some methods also require access to the underlying file. Status checks vary by method.
 
-**Conventions:** Signatures use the registered intrinsic names and omit the implicit `self` receiver (a `GreyMap` handle). Object creation and public aliases are not established by these classes. Examples assume a valid pre-existing `obj` and are illustrative, not tested. `null` is a possible invalid-receiver/argument result unless otherwise noted; exceptions from delegated calls may also occur. Error strings are not Boolean success values.
+Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Examples use an existing valid `obj`. Object creation and public aliases are outside the scope of this reference.
+
+Invalid receivers or arguments may return `null`. Delegated calls can throw exceptions. Check each method's return values to interpret error strings.
 
 ## Quick reference
 
@@ -47,7 +47,6 @@ result = obj.lib_name()
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 2489.
 
 ## 2. `version`
 
@@ -72,7 +71,6 @@ result = obj.version()
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 2501.
 
 ## 3. `debug_tools`
 
@@ -101,7 +99,6 @@ obj.debug_tools(user, password)
 - `Error: These credentials are being used by another person.`
 - `Permission denied. Only root user can execute this command locally.`
 
-**Source:** combined upload, registration beginning at line 2513.
 
 ## 4. `is_patched`
 
@@ -132,7 +129,6 @@ result = obj.is_patched(1)
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 2581.
 
 ## 5. `overflow`
 
@@ -162,4 +158,3 @@ obj.overflow(memAddress, unsecValue, args = "")
 - `Exploit failed. Vulnerability not found.`
 - `Attack interrupted: this network is protected by CrownShield.`
 
-**Source:** combined upload, registration beginning at line 2607.

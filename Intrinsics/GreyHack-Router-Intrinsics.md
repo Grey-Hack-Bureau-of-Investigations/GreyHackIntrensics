@@ -1,10 +1,12 @@
 # Grey Hack — Router Intrinsics API Reference
 
-**Source:** `RouterIntrinsics` in `Assembly-CSharp.dll`  
-**Registered intrinsics:** 12  
-**Assembly MVID:** `1F75A0BD-AD84-4615-9AF1-B8AF38F95011`
+**Registered intrinsics:** 12
 
-This reference describes the Grey Hack simulation, not real-world operating systems. Signatures use registered intrinsic names. `self` denotes the receiver where applicable; public aliases and object binding are not established by this file. Examples are illustrative and untested. Delegated return values and validation are not assumed. Numeric flags are represented as numbers in the registration.
+## Overview
+
+This reference covers the registered intrinsic names used in Grey Hack. Where applicable, `self` is the receiver. Numeric flags are registered as numbers.
+
+Public aliases and object binding are outside the scope of this reference. Delegated calls may define additional validation and return behavior.
 
 ## Quick reference
 
@@ -27,7 +29,6 @@ This reference describes the Grey Hack simulation, not real-world operating syst
 
 Return public IP.
 
-**Source:** uploaded text, starting at line 3171.
 
 **Signature**
 
@@ -59,7 +60,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return ESSID.
 
-**Source:** uploaded text, starting at line 3183.
 
 **Signature**
 
@@ -91,7 +91,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return BSSID.
 
-**Source:** uploaded text, starting at line 3195.
 
 **Signature**
 
@@ -123,7 +122,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return local IP.
 
-**Source:** uploaded text, starting at line 3207.
 
 **Signature**
 
@@ -155,7 +153,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return network speed.
 
-**Source:** uploaded text, starting at line 3219.
 
 **Signature**
 
@@ -187,7 +184,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return firewall rules.
 
-**Source:** uploaded text, starting at line 3233.
 
 **Signature**
 
@@ -220,7 +216,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return kernel version.
 
-**Source:** uploaded text, starting at line 3263.
 
 **Signature**
 
@@ -254,7 +249,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 List LAN device addresses.
 
-**Source:** uploaded text, starting at line 3283.
 
 **Signature**
 
@@ -286,7 +280,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 List device ports.
 
-**Source:** uploaded text, starting at line 3301.
 
 **Signature**
 
@@ -327,7 +320,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Retrieve port object.
 
-**Source:** uploaded text, starting at line 3343.
 
 **Signature**
 
@@ -361,7 +353,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return port service/version information.
 
-**Source:** uploaded text, starting at line 3364.
 
 **Signature**
 
@@ -395,7 +386,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 List used ports.
 
-**Source:** uploaded text, starting at line 3381.
 
 **Signature**
 

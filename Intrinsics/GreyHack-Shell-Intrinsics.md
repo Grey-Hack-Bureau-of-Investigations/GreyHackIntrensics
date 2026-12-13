@@ -1,10 +1,12 @@
 # Grey Hack — Shell Intrinsics API Reference
 
-**Source:** `ShellIntrinsics` in `Assembly-CSharp.dll`  
-**Registered intrinsics:** 7  
-**Assembly MVID:** `1F75A0BD-AD84-4615-9AF1-B8AF38F95011`
+**Registered intrinsics:** 7
 
-This reference describes the Grey Hack simulation, not real-world operating systems. Signatures use registered intrinsic names. `self` denotes the receiver where applicable; public aliases and object binding are not established by this file. Examples are illustrative and untested. Delegated return values and validation are not assumed. Numeric flags are represented as numbers in the registration.
+## Overview
+
+This reference covers the registered intrinsic names used in Grey Hack. Where applicable, `self` is the receiver. Numeric flags are registered as numbers.
+
+Public aliases and object binding are outside the scope of this reference. Delegated calls may define additional validation and return behavior.
 
 ## Quick reference
 
@@ -22,7 +24,6 @@ This reference describes the Grey Hack simulation, not real-world operating syst
 
 Connect to a simulated service.
 
-**Source:** uploaded text, starting at line 887.
 
 **Signature**
 
@@ -90,7 +91,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Start a terminal using the shell.
 
-**Source:** uploaded text, starting at line 978.
 
 **Signature**
 
@@ -130,7 +130,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Create the computer handle associated with the shell.
 
-**Source:** uploaded text, starting at line 1037.
 
 **Signature**
 
@@ -163,7 +162,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Test reachability.
 
-**Source:** uploaded text, starting at line 1055.
 
 **Signature**
 
@@ -206,7 +204,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Copy filesystem resources between shells.
 
-**Source:** uploaded text, starting at line 1098.
 
 **Signature**
 
@@ -267,7 +264,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Compile source into an executable.
 
-**Source:** uploaded text, starting at line 1170.
 
 **Signature**
 
@@ -332,7 +328,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Launch an executable with arguments.
 
-**Source:** uploaded text, starting at line 1256.
 
 **Signature**
 

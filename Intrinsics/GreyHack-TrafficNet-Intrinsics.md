@@ -1,12 +1,14 @@
 # Grey Hack — TrafficNet Intrinsics API Reference
 
-> Source: decompiled `TrafficNetIntrinsics` in `Assembly-CSharp.dll`, MVID `1F75A0BD-AD84-4615-9AF1-B8AF38F95011`. All operations refer to the Grey Hack game simulation.
-
 ## Overview
 
-Valid TrafficNet helper, accessible computer, active network and police network registration. Camera link and vehicle location share a static timer (calls within 1000 ms of a successful camera request are rejected) and check a player cooldown with a 12-hour error message.
+TrafficNet operations require a valid helper, access to its computer, an active network connection, and police network registration.
 
-**Conventions:** Signatures use the registered intrinsic names and omit the implicit `self` receiver (a `GreyMap` handle). Object creation and public aliases are not established by these classes. Examples assume a valid pre-existing `obj` and are illustrative, not tested. `null` is a possible invalid-receiver/argument result unless otherwise noted; exceptions from delegated calls may also occur. Error strings are not Boolean success values.
+Camera linking and vehicle location share a timer. Both reject calls made within 1,000 ms of a successful camera request. Both also check a player cooldown whose error message specifies 12 hours.
+
+Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Examples use an existing valid `obj`. Object creation and public aliases are outside the scope of this reference.
+
+Invalid receivers or arguments may return `null`. Delegated calls can throw exceptions. Check each method's return values to interpret error strings.
 
 ## Quick reference
 
@@ -45,7 +47,6 @@ No explicit arguments.
 - `Error: This user cannot access the global camera system for another 12 hours.`
 - `Error: Unable to use the camera at this time. Too many calls.`
 
-**Source:** combined upload, registration beginning at line 156.
 
 ## 2. `locate_vehicle`
 
@@ -78,7 +79,6 @@ obj.locate_vehicle(license_plate, password)
 - `The vehicle could not be located in the camera system at this time.`
 - `Error: Unable to use the camera at this time. Too many calls.`
 
-**Source:** combined upload, registration beginning at line 178.
 
 ## 3. `get_credentials_info`
 
@@ -96,4 +96,3 @@ No explicit arguments.
 
 **Returns:** String; see shared receiver/argument handling above.
 
-**Source:** combined upload, registration beginning at line 247.

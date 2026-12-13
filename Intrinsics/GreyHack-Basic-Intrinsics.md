@@ -1,10 +1,12 @@
 # Grey Hack — Basic Intrinsics API Reference
 
-**Source:** `BasicIntrinsics` in `Assembly-CSharp.dll`  
-**Registered intrinsics:** 9  
-**Assembly MVID:** `1F75A0BD-AD84-4615-9AF1-B8AF38F95011`
+**Registered intrinsics:** 9
 
-This reference describes the Grey Hack simulation, not real-world operating systems. Signatures use registered intrinsic names. `self` denotes the receiver where applicable; public aliases and object binding are not established by this file. Examples are illustrative and untested. Delegated return values and validation are not assumed. Numeric flags are represented as numbers in the registration.
+## Overview
+
+This reference covers the registered intrinsic names used in Grey Hack. Where applicable, `self` is the receiver. Numeric flags are registered as numbers.
+
+Public aliases and object binding are outside the scope of this reference. Delegated calls may define additional validation and return behavior.
 
 ## Quick reference
 
@@ -24,7 +26,6 @@ This reference describes the Grey Hack simulation, not real-world operating syst
 
 Compute MD5 of a string.
 
-**Source:** uploaded text, starting at line 3893.
 
 **Signature**
 
@@ -55,7 +56,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Reverse a list in place.
 
-**Source:** uploaded text, starting at line 3901.
 
 **Signature**
 
@@ -93,7 +93,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Split a string.
 
-**Source:** uploaded text, starting at line 3910.
 
 **Signature**
 
@@ -137,7 +136,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Replace regex matches.
 
-**Source:** uploaded text, starting at line 3965.
 
 **Signature**
 
@@ -180,7 +178,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Test regex match.
 
-**Source:** uploaded text, starting at line 4012.
 
 **Signature**
 
@@ -219,7 +216,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return regex matches.
 
-**Source:** uploaded text, starting at line 4051.
 
 **Signature**
 
@@ -259,7 +255,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Trim whitespace.
 
-**Source:** uploaded text, starting at line 4098.
 
 **Signature**
 
@@ -283,7 +278,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return last ordinal substring index.
 
-**Source:** uploaded text, starting at line 4105.
 
 **Signature**
 
@@ -315,7 +309,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Parse numeric value (not necessarily an integer).
 
-**Source:** uploaded text, starting at line 4117.
 
 **Signature**
 

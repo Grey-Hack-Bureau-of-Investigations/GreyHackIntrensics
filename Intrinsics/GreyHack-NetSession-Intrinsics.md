@@ -1,12 +1,12 @@
 # Grey Hack — NetSession Intrinsics API Reference
 
-> Source: decompiled `NetSessionIntrinsics` in `Assembly-CSharp.dll`, MVID `1F75A0BD-AD84-4615-9AF1-B8AF38F95011`. All operations refer to the Grey Hack game simulation.
-
 ## Overview
 
-Valid network-session helper. Missing or invalid receiver returns null.
+NetSession operations require a valid network-session helper. Calls return `null` if the receiver is missing or invalid.
 
-**Conventions:** Signatures use the registered intrinsic names and omit the implicit `self` receiver (a `GreyMap` handle). Object creation and public aliases are not established by these classes. Examples assume a valid pre-existing `obj` and are illustrative, not tested. `null` is a possible invalid-receiver/argument result unless otherwise noted; exceptions from delegated calls may also occur. Error strings are not Boolean success values.
+Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Examples use an existing valid `obj`. Object creation and public aliases are outside the scope of this reference.
+
+Invalid receivers or arguments may return `null`. Delegated calls can throw exceptions. Check each method's return values to interpret error strings.
 
 ## Quick reference
 
@@ -42,7 +42,6 @@ No explicit arguments.
 
 **Returns:** MetaLib object; see shared receiver/argument handling above.
 
-**Source:** combined upload, registration beginning at line 2295.
 
 ## 2. `get_num_users`
 
@@ -67,7 +66,6 @@ result = obj.get_num_users()
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 2314.
 
 ## 3. `get_num_portforward`
 
@@ -92,7 +90,6 @@ result = obj.get_num_portforward()
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 2326.
 
 ## 4. `get_num_conn_gateway`
 
@@ -117,7 +114,6 @@ result = obj.get_num_conn_gateway()
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 2348.
 
 ## 5. `is_any_active_user`
 
@@ -142,7 +138,6 @@ result = obj.is_any_active_user()
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 2363.
 
 ## 6. `is_root_active_user`
 
@@ -167,7 +162,6 @@ result = obj.is_root_active_user()
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 2379.
 
 ## 7. `flood_connection`
 
@@ -185,4 +179,3 @@ No explicit arguments.
 
 **Returns:** null; see shared receiver/argument handling above.
 
-**Source:** combined upload, registration beginning at line 2395.

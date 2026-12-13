@@ -1,10 +1,12 @@
 # Grey Hack — Crypto Intrinsics API Reference
 
-**Source:** `CryptoIntrinsics` in `Assembly-CSharp.dll`  
-**Registered intrinsics:** 8  
-**Assembly MVID:** `1F75A0BD-AD84-4615-9AF1-B8AF38F95011`
+**Registered intrinsics:** 8
 
-This reference describes the Grey Hack simulation, not real-world operating systems. Signatures use registered intrinsic names. `self` denotes the receiver where applicable; public aliases and object binding are not established by this file. Examples are illustrative and untested. Delegated return values and validation are not assumed. Numeric flags are represented as numbers in the registration.
+## Overview
+
+This reference covers the registered intrinsic names used in Grey Hack. Where applicable, `self` is the receiver. Numeric flags are registered as numbers.
+
+Public aliases and object binding are outside the scope of this reference. Delegated calls may define additional validation and return behavior.
 
 ## Quick reference
 
@@ -23,7 +25,6 @@ This reference describes the Grey Hack simulation, not real-world operating syst
 
 Decipher a game password representation.
 
-**Source:** uploaded text, starting at line 514.
 
 **Signature**
 
@@ -68,7 +69,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Process an in-game wireless capture.
 
-**Source:** uploaded text, starting at line 562.
 
 **Signature**
 
@@ -126,7 +126,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Toggle wireless monitor mode.
 
-**Source:** uploaded text, starting at line 631.
 
 **Signature**
 
@@ -178,7 +177,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Run simulated wireless capture.
 
-**Source:** uploaded text, starting at line 660.
 
 **Signature**
 
@@ -235,7 +233,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 List SMTP server usernames in the simulation.
 
-**Source:** uploaded text, starting at line 728.
 
 **Signature**
 
@@ -272,7 +269,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Encrypt a file in place.
 
-**Source:** uploaded text, starting at line 754.
 
 **Signature**
 
@@ -326,7 +322,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Decrypt a file in place.
 
-**Source:** uploaded text, starting at line 792.
 
 **Signature**
 
@@ -382,7 +377,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Check file encryption status.
 
-**Source:** uploaded text, starting at line 830.
 
 **Signature**
 

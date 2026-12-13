@@ -1,12 +1,12 @@
 # Grey Hack — Coin Intrinsics API Reference
 
-> Source: decompiled `CoinIntrinsics` in `Assembly-CSharp.dll`, MVID `1F75A0BD-AD84-4615-9AF1-B8AF38F95011`. All operations refer to the Grey Hack game simulation.
-
 ## Overview
 
-Valid coin and computer helper, accessible computer and active network.
+Coin operations require valid coin and computer helpers, access to the computer, and an active network connection.
 
-**Conventions:** Signatures use the registered intrinsic names and omit the implicit `self` receiver (a `GreyMap` handle). Object creation and public aliases are not established by these classes. Examples assume a valid pre-existing `obj` and are illustrative, not tested. `null` is a possible invalid-receiver/argument result unless otherwise noted; exceptions from delegated calls may also occur. Error strings are not Boolean success values.
+Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Examples use an existing valid `obj`. Object creation and public aliases are outside the scope of this reference.
+
+Invalid receivers or arguments may return `null`. Delegated calls can throw exceptions. Check each method's return values to interpret error strings.
 
 ## Quick reference
 
@@ -54,7 +54,6 @@ obj.create_subwallet(walletID, pin, subWalletUser, subWalletPass)
 
 **Returns:** True, string; see shared receiver/argument handling above.
 
-**Source:** combined upload, registration beginning at line 783.
 
 ## 2. `set_address`
 
@@ -74,7 +73,6 @@ obj.set_address(address)
 
 **Returns:** True, string; see shared receiver/argument handling above.
 
-**Source:** combined upload, registration beginning at line 805.
 
 ## 3. `get_address`
 
@@ -99,7 +97,6 @@ result = obj.get_address()
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 824.
 
 ## 4. `transaction`
 
@@ -125,7 +122,6 @@ obj.transaction(subWalletOrig, subWalletDest, valAmount)
 
 - `Error: amount value cannot be less than 1`
 
-**Source:** combined upload, registration beginning at line 834.
 
 ## 5. `get_subwallet`
 
@@ -156,7 +152,6 @@ result = obj.get_subwallet("exampleuser")
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 862.
 
 ## 6. `get_subwallets`
 
@@ -174,7 +169,6 @@ No explicit arguments.
 
 **Returns:** List of SubWallet objects; see shared receiver/argument handling above.
 
-**Source:** combined upload, registration beginning at line 881.
 
 ## 7. `get_cycle_mining`
 
@@ -199,7 +193,6 @@ result = obj.get_cycle_mining()
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 900.
 
 ## 8. `set_cycle_mining`
 
@@ -224,7 +217,6 @@ obj.set_cycle_mining(rateHours = 3)
 - `the mining cycle cannot exceed the maximum of 2160 hours`
 - `the mining cycle cannot be less than 1 hour`
 
-**Source:** combined upload, registration beginning at line 910.
 
 ## 9. `get_reward`
 
@@ -249,7 +241,6 @@ result = obj.get_reward()
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 930.
 
 ## 10. `set_reward`
 
@@ -274,7 +265,6 @@ obj.set_reward(coin_amount = 1)
 - `Error: The reward cannot be less than 1 coin`
 - `Error: Coin does not exist`
 
-**Source:** combined upload, registration beginning at line 940.
 
 ## 11. `get_mined_coins`
 
@@ -299,7 +289,6 @@ result = obj.get_mined_coins()
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 959.
 
 ## 12. `reset_password_coin`
 
@@ -324,4 +313,3 @@ obj.reset_password_coin(newPassword)
 - `reset_password: only alphanumeric characters are allowed as password`
 - `reset_password: name and password cannot exceed the 16 character limit.`
 
-**Source:** combined upload, registration beginning at line 969.

@@ -1,12 +1,12 @@
 # Grey Hack — SmartAppliance Intrinsics API Reference
 
-> Source: decompiled `SmartApplianceIntrinsics` in `Assembly-CSharp.dll`, MVID `1F75A0BD-AD84-4615-9AF1-B8AF38F95011`. All operations refer to the Grey Hack game simulation.
-
 ## Overview
 
-Valid smart-appliance helper, accessible computer, active network, and working device.
+Smart appliance operations require a valid helper, access to its computer, an active network connection, and a working device.
 
-**Conventions:** Signatures use the registered intrinsic names and omit the implicit `self` receiver (a `GreyMap` handle). Object creation and public aliases are not established by these classes. Examples assume a valid pre-existing `obj` and are illustrative, not tested. `null` is a possible invalid-receiver/argument result unless otherwise noted; exceptions from delegated calls may also occur. Error strings are not Boolean success values.
+Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Examples use an existing valid `obj`. Object creation and public aliases are outside the scope of this reference.
+
+Invalid receivers or arguments may return `null`. Delegated calls can throw exceptions. Check each method's return values to interpret error strings.
 
 ## Quick reference
 
@@ -47,7 +47,6 @@ result = obj.model()
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 23.
 
 ## 2. `override_settings`
 
@@ -74,7 +73,6 @@ obj.override_settings(power, temperature)
 - `override_settings: denied: The settings are locked for security reasons.`
 - `override_settings: warning: Unsafe settings applied. The safety alarm will shut down the appliance if these values are reached.`
 
-**Source:** combined upload, registration beginning at line 33.
 
 ## 3. `set_alarm`
 
@@ -98,4 +96,3 @@ obj.set_alarm(enable)
 
 - `set_alarm: denied: The alarm settings are locked for security reasons.`
 
-**Source:** combined upload, registration beginning at line 58.

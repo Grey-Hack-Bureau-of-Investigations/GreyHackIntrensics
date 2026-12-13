@@ -1,6 +1,8 @@
 # Grey Hack — Debug Library Intrinsics API Reference
 
-> Unofficial, source-derived GreyScript reference for the in-game simulated library debugging API. Based on `DebugLibraryIntrinsics` in `Assembly-CSharp.dll`, MVID `1F75A0BD-AD84-4615-9AF1-B8AF38F95011`. Covers all four registered intrinsics. No game version was supplied.
+## Overview
+
+Covers four registered intrinsics for library debugging in Grey Hack.
 
 ## Contents
 
@@ -15,7 +17,7 @@
 
 ## Conventions
 
-Signatures use the exact registered names and parameter order. `self` is the debug-library receiver map and would normally be implicit in an object-method call. The class does not expose the factory that creates the receiver or the public method aliases. Examples assume that `debugLib` is an existing valid receiver and that the registered names are exposed unchanged; they have not been tested in-game.
+Signatures use the exact registered names and parameter order. `self` is the debug-library receiver map and would normally be implicit in an object-method call. The class does not expose the factory that creates the receiver or the public method aliases. Examples assume that `debugLib` is an existing valid receiver and that the registered names are exposed unchanged.
 
 All file paths, memory areas, users and vulnerabilities discussed here are simulated Grey Hack objects, not operating-system resources.
 
@@ -81,7 +83,6 @@ if report != null then print(report)
 
 This operation does not explicitly modify the library in the supplied implementation.
 
-**Source:** lines 25–52.
 
 ## apply_patch
 
@@ -135,7 +136,6 @@ print(result)
 
 The example path is illustrative; the file must already exist on the associated simulated computer and contain the correct challenge solution.
 
-**Source:** lines 53–94.
 
 ## unit_testing
 
@@ -185,7 +185,6 @@ print(result)
 
 There is no generic correct line list; it depends on the particular generated challenge.
 
-**Source:** lines 95–134.
 
 ## payload
 
@@ -256,7 +255,6 @@ end if
 
 This example illustrates handling the heterogeneous result without assuming that each partial object exposes a complete interface.
 
-**Source:** lines 135–230.
 
 ## Shared validation
 
@@ -277,7 +275,6 @@ This is a private C# helper, **not** a registered GreyScript intrinsic. It resol
 
 No explicit length limits for strings, patch files, or submitted lists are imposed in this class. Any limits in underlying APIs remain unknown.
 
-**Source:** lines 233–241 and each caller.
 
 ## Unverified implementation details
 
@@ -295,4 +292,4 @@ The following classes or methods would be needed to expand or verify the referen
 | `Library` | Patch state semantics and generated challenge behavior. |
 | `GreyInterpreter.CreateMetaLib` / `HelperScript.AddComputer` / `AddFile` | Partial object method bindings and lifecycle. |
 
-This reference documents the supplied implementation only. Public method syntax and illustrative examples have not been verified in-game. Line references correspond to the supplied Markdown source, including its opening code fence.
+This reference documents the supplied implementation only. Line references correspond to the supplied Markdown source, including its opening code fence.

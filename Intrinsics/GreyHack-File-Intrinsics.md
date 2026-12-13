@@ -1,10 +1,12 @@
 # Grey Hack — File Intrinsics API Reference
 
-**Source:** `FileIntrinsics` in `Assembly-CSharp.dll`  
-**Registered intrinsics:** 25  
-**Assembly MVID:** `1F75A0BD-AD84-4615-9AF1-B8AF38F95011`
+**Registered intrinsics:** 25
 
-This reference describes the Grey Hack simulation, not real-world operating systems. Signatures use registered intrinsic names. `self` denotes the receiver where applicable; public aliases and object binding are not established by this file. Examples are illustrative and untested. Delegated return values and validation are not assumed. Numeric flags are represented as numbers in the registration.
+## Overview
+
+This reference covers the registered intrinsic names used in Grey Hack. Where applicable, `self` is the receiver. Numeric flags are registered as numbers.
+
+Public aliases and object binding are outside the scope of this reference. Delegated calls may define additional validation and return behavior.
 
 ## Quick reference
 
@@ -40,7 +42,6 @@ This reference describes the Grey Hack simulation, not real-world operating syst
 
 Copy a filesystem resource.
 
-**Source:** uploaded text, starting at line 1634.
 
 **Signature**
 
@@ -95,7 +96,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Move a filesystem resource.
 
-**Source:** uploaded text, starting at line 1685.
 
 **Signature**
 
@@ -143,7 +143,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Create a symbolic link.
 
-**Source:** uploaded text, starting at line 1731.
 
 **Signature**
 
@@ -199,7 +198,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Rename a resource.
 
-**Source:** uploaded text, starting at line 1789.
 
 **Signature**
 
@@ -241,7 +239,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return the resource path.
 
-**Source:** uploaded text, starting at line 1824.
 
 **Signature**
 
@@ -278,7 +275,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Check whether imports are allowed.
 
-**Source:** uploaded text, starting at line 1850.
 
 **Signature**
 
@@ -310,7 +306,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Change permissions.
 
-**Source:** uploaded text, starting at line 1866.
 
 **Signature**
 
@@ -349,7 +344,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Read file contents.
 
-**Source:** uploaded text, starting at line 1898.
 
 **Signature**
 
@@ -392,7 +386,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Write file contents.
 
-**Source:** uploaded text, starting at line 1929.
 
 **Signature**
 
@@ -444,7 +437,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Check binary status (folders also return true).
 
-**Source:** uploaded text, starting at line 1972.
 
 **Signature**
 
@@ -478,7 +470,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Check symbolic link status.
 
-**Source:** uploaded text, starting at line 1990.
 
 **Signature**
 
@@ -512,7 +503,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return permission string.
 
-**Source:** uploaded text, starting at line 2008.
 
 **Signature**
 
@@ -545,7 +535,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return owner name.
 
-**Source:** uploaded text, starting at line 2025.
 
 **Signature**
 
@@ -578,7 +567,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Change owner.
 
-**Source:** uploaded text, starting at line 2042.
 
 **Signature**
 
@@ -626,7 +614,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return group name.
 
-**Source:** uploaded text, starting at line 2082.
 
 **Signature**
 
@@ -659,7 +646,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Change group.
 
-**Source:** uploaded text, starting at line 2099.
 
 **Signature**
 
@@ -707,7 +693,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return size in bytes as a string.
 
-**Source:** uploaded text, starting at line 2139.
 
 **Signature**
 
@@ -742,7 +727,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return formatted timestamp.
 
-**Source:** uploaded text, starting at line 2156.
 
 **Signature**
 
@@ -777,7 +761,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Check read, write or execute permission.
 
-**Source:** uploaded text, starting at line 2173.
 
 **Signature**
 
@@ -819,7 +802,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return parent resource handle.
 
-**Source:** uploaded text, starting at line 2208.
 
 **Signature**
 
@@ -853,7 +835,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return resource name.
 
-**Source:** uploaded text, starting at line 2230.
 
 **Signature**
 
@@ -886,7 +867,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Check folder status.
 
-**Source:** uploaded text, starting at line 2247.
 
 **Signature**
 
@@ -919,7 +899,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Delete resource.
 
-**Source:** uploaded text, starting at line 2264.
 
 **Signature**
 
@@ -954,7 +933,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 List child folders.
 
-**Source:** uploaded text, starting at line 2295.
 
 **Signature**
 
@@ -989,7 +967,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 List child files.
 
-**Source:** uploaded text, starting at line 2322.
 
 **Signature**
 

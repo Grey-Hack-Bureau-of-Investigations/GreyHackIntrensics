@@ -1,10 +1,12 @@
 # Grey Hack — Player Intrinsics API Reference
 
-**Source:** `PlayerIntrinsics` in `Assembly-CSharp.dll`  
-**Registered intrinsics:** 30  
-**Assembly MVID:** `1F75A0BD-AD84-4615-9AF1-B8AF38F95011`
+**Registered intrinsics:** 30
 
-This reference describes the Grey Hack simulation, not real-world operating systems. Signatures use registered intrinsic names. `self` denotes the receiver where applicable; public aliases and object binding are not established by this file. Examples are illustrative and untested. Delegated return values and validation are not assumed. Numeric flags are represented as numbers in the registration.
+## Overview
+
+This reference covers the registered intrinsic names used in Grey Hack. Where applicable, `self` is the receiver. Numeric flags are registered as numbers.
+
+Public aliases and object binding are outside the scope of this reference. Delegated calls may define additional validation and return behavior.
 
 ## Quick reference
 
@@ -45,7 +47,6 @@ This reference describes the Grey Hack simulation, not real-world operating syst
 
 Return runtime type name.
 
-**Source:** uploaded text, starting at line 3440.
 
 **Signature**
 
@@ -81,7 +82,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Get router handle.
 
-**Source:** uploaded text, starting at line 3464.
 
 **Signature**
 
@@ -127,7 +127,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Get switch handle.
 
-**Source:** uploaded text, starting at line 3501.
 
 **Signature**
 
@@ -162,7 +161,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Resolve a unique hostname.
 
-**Source:** uploaded text, starting at line 3519.
 
 **Signature**
 
@@ -186,7 +184,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return active username.
 
-**Source:** uploaded text, starting at line 3523.
 
 **Signature**
 
@@ -207,7 +204,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return home directory.
 
-**Source:** uploaded text, starting at line 3524.
 
 **Signature**
 
@@ -228,7 +224,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return current directory.
 
-**Source:** uploaded text, starting at line 3529.
 
 **Signature**
 
@@ -254,7 +249,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return launch directory.
 
-**Source:** uploaded text, starting at line 3532.
 
 **Signature**
 
@@ -280,7 +274,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Log in to in-game mail.
 
-**Source:** uploaded text, starting at line 3535.
 
 **Signature**
 
@@ -319,7 +312,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Get shell handle.
 
-**Source:** uploaded text, starting at line 3558.
 
 **Signature**
 
@@ -360,7 +352,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Create custom object.
 
-**Source:** uploaded text, starting at line 3582.
 
 **Signature**
 
@@ -381,7 +372,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Resolve absolute path.
 
-**Source:** uploaded text, starting at line 3590.
 
 **Signature**
 
@@ -417,7 +407,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Change current directory.
 
-**Source:** uploaded text, starting at line 3608.
 
 **Signature**
 
@@ -461,7 +450,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Wait for user input.
 
-**Source:** uploaded text, starting at line 3637.
 
 **Signature**
 
@@ -507,7 +495,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Poll user input.
 
-**Source:** uploaded text, starting at line 3663.
 
 **Signature**
 
@@ -537,7 +524,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Load a supported game library.
 
-**Source:** uploaded text, starting at line 3673.
 
 **Signature**
 
@@ -588,7 +574,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Exit program.
 
-**Source:** uploaded text, starting at line 3717.
 
 **Signature**
 
@@ -622,7 +607,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return user email address.
 
-**Source:** uploaded text, starting at line 3735.
 
 **Signature**
 
@@ -651,7 +635,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return user bank account number.
 
-**Source:** uploaded text, starting at line 3746.
 
 **Signature**
 
@@ -680,7 +663,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return IP registration information.
 
-**Source:** uploaded text, starting at line 3757.
 
 **Signature**
 
@@ -718,7 +700,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return command manual entry.
 
-**Source:** uploaded text, starting at line 3792.
 
 **Signature**
 
@@ -742,7 +723,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Clear screen.
 
-**Source:** uploaded text, starting at line 3795.
 
 **Signature**
 
@@ -771,7 +751,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return program path.
 
-**Source:** uploaded text, starting at line 3806.
 
 **Signature**
 
@@ -792,7 +771,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Format columns.
 
-**Source:** uploaded text, starting at line 3807.
 
 **Signature**
 
@@ -816,7 +794,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return in-game date.
 
-**Source:** uploaded text, starting at line 3810.
 
 **Signature**
 
@@ -837,7 +814,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Check LAN IP.
 
-**Source:** uploaded text, starting at line 3811.
 
 **Signature**
 
@@ -868,7 +844,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return parent path.
 
-**Source:** uploaded text, starting at line 3820.
 
 **Signature**
 
@@ -899,7 +874,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Validate IP address.
 
-**Source:** uploaded text, starting at line 3829.
 
 **Signature**
 
@@ -923,7 +897,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Get CTF event object.
 
-**Source:** uploaded text, starting at line 3832.
 
 **Signature**
 
@@ -956,7 +929,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Reset CTF account password.
 
-**Source:** uploaded text, starting at line 3846.
 
 **Signature**
 

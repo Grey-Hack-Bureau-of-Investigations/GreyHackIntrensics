@@ -1,10 +1,12 @@
 # Grey Hack — Port Intrinsics API Reference
 
-**Source:** `PortIntrinsics` in `Assembly-CSharp.dll`  
-**Registered intrinsics:** 3  
-**Assembly MVID:** `1F75A0BD-AD84-4615-9AF1-B8AF38F95011`
+**Registered intrinsics:** 3
 
-This reference describes the Grey Hack simulation, not real-world operating systems. Signatures use registered intrinsic names. `self` denotes the receiver where applicable; public aliases and object binding are not established by this file. Examples are illustrative and untested. Delegated return values and validation are not assumed. Numeric flags are represented as numbers in the registration.
+## Overview
+
+This reference covers the registered intrinsic names used in Grey Hack. Where applicable, `self` is the receiver. Numeric flags are registered as numbers.
+
+Public aliases and object binding are outside the scope of this reference. Delegated calls may define additional validation and return behavior.
 
 ## Quick reference
 
@@ -20,7 +22,6 @@ The source repeats this class three times; identical registrations are documente
 
 Return the LAN address associated with the port.
 
-**Source:** uploaded text, starting at line 1507.
 
 **Signature**
 
@@ -51,7 +52,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Check whether the port is closed.
 
-**Source:** uploaded text, starting at line 1517.
 
 **Signature**
 
@@ -82,7 +82,6 @@ Return expressions are quoted from the decompilation; internal variables and hel
 
 Return the external port number.
 
-**Source:** uploaded text, starting at line 1525.
 
 **Signature**
 

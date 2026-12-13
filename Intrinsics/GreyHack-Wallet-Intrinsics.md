@@ -1,12 +1,12 @@
 # Grey Hack — Wallet Intrinsics API Reference
 
-> Source: decompiled `WalletIntrinsics` in `Assembly-CSharp.dll`, MVID `1F75A0BD-AD84-4615-9AF1-B8AF38F95011`. All operations refer to the Grey Hack game simulation.
-
 ## Overview
 
-Valid wallet and computer helper, accessible computer and active network.
+Wallet operations require valid wallet and computer helpers, access to the computer, and an active network connection.
 
-**Conventions:** Signatures use the registered intrinsic names and omit the implicit `self` receiver (a `GreyMap` handle). Object creation and public aliases are not established by these classes. Examples assume a valid pre-existing `obj` and are illustrative, not tested. `null` is a possible invalid-receiver/argument result unless otherwise noted; exceptions from delegated calls may also occur. Error strings are not Boolean success values.
+Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Examples use an existing valid `obj`. Object creation and public aliases are outside the scope of this reference.
+
+Invalid receivers or arguments may return `null`. Delegated calls can throw exceptions. Check each method's return values to interpret error strings.
 
 ## Quick reference
 
@@ -59,7 +59,6 @@ result = obj.list_coins()
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 1029.
 
 ## 2. `list_global_coins`
 
@@ -84,7 +83,6 @@ result = obj.list_global_coins()
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 1048.
 
 ## 3. `get_balance`
 
@@ -116,7 +114,6 @@ result = obj.get_balance("examplecoin")
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 1063.
 
 ## 4. `buy_coin`
 
@@ -144,7 +141,6 @@ obj.buy_coin(coinName, coin_amount, unit_price, subwalletUser)
 - `buy_coin: Invalid arguments`
 - `sell_coin: coin amount and proposed price cannot be 0.`
 
-**Source:** combined upload, registration beginning at line 1082.
 
 ## 5. `sell_coin`
 
@@ -172,7 +168,6 @@ obj.sell_coin(coinName, coin_amount, unit_price, subwalletUser)
 - `sell_coin: Invalid arguments`
 - `sell_coin: coin amount and proposed price cannot be 0.`
 
-**Source:** combined upload, registration beginning at line 1117.
 
 ## 6. `get_pending_trade`
 
@@ -192,7 +187,6 @@ obj.get_pending_trade(coinName)
 
 **Returns:** Backend result (unknown shape); see shared receiver/argument handling above.
 
-**Source:** combined upload, registration beginning at line 1147.
 
 ## 7. `cancel_pending_trade`
 
@@ -212,7 +206,6 @@ obj.cancel_pending_trade(coinName)
 
 **Returns:** Backend scalar (type unverified); see shared receiver/argument handling above.
 
-**Source:** combined upload, registration beginning at line 1160.
 
 ## 8. `get_global_offers`
 
@@ -232,7 +225,6 @@ obj.get_global_offers(coinName)
 
 **Returns:** Backend result (unknown shape); see shared receiver/argument handling above.
 
-**Source:** combined upload, registration beginning at line 1173.
 
 ## 9. `show_nodes`
 
@@ -257,7 +249,6 @@ obj.show_nodes(coinName)
 - `show_nodes: coin does not exist`
 - `show_nodes: wallet does not exist`
 
-**Source:** combined upload, registration beginning at line 1185.
 
 ## 10. `get_pin`
 
@@ -275,7 +266,6 @@ No explicit arguments.
 
 **Returns:** Backend scalar (type unverified); see shared receiver/argument handling above.
 
-**Source:** combined upload, registration beginning at line 1209.
 
 ## 11. `reset_password`
 
@@ -300,4 +290,3 @@ obj.reset_password(newPassword)
 - `reset_password: only alphanumeric characters are allowed as password`
 - `reset_password: name and password cannot exceed the 16 character limit.`
 
-**Source:** combined upload, registration beginning at line 1219.

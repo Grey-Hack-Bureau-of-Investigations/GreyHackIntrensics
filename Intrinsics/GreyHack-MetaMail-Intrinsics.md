@@ -1,12 +1,12 @@
 # Grey Hack — MetaMail Intrinsics API Reference
 
-> Source: decompiled `MetaMailIntrinsics` in `Assembly-CSharp.dll`, MVID `1F75A0BD-AD84-4615-9AF1-B8AF38F95011`. All operations refer to the Grey Hack game simulation.
-
 ## Overview
 
-All five use a shared mail cooldown gate and require associated computer and active network. Cooldown duration is not shown. The helper is dereferenced without an explicit null check.
+All five mail methods require an associated computer and an active network connection. They share a cooldown of unspecified duration. The methods use the mail helper without checking whether it is `null`.
 
-**Conventions:** Signatures use the registered intrinsic names and omit the implicit `self` receiver (a `GreyMap` handle). Object creation and public aliases are not established by these classes. Examples assume a valid pre-existing `obj` and are illustrative, not tested. `null` is a possible invalid-receiver/argument result unless otherwise noted; exceptions from delegated calls may also occur. Error strings are not Boolean success values.
+Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Examples use an existing valid `obj`. Object creation and public aliases are outside the scope of this reference.
+
+Invalid receivers or arguments may return `null`. Delegated calls can throw exceptions. Check each method's return values to interpret error strings.
 
 ## Quick reference
 
@@ -52,7 +52,6 @@ result = obj.fetch()
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 1506.
 
 ## 2. `read`
 
@@ -84,7 +83,6 @@ result = obj.read(["mail-id"])
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 1535.
 
 ## 3. `send`
 
@@ -113,7 +111,6 @@ obj.send(destAddress, subject, message)
 - `send: Unable to access mail account.`
 - `Mail not delivered`
 
-**Source:** combined upload, registration beginning at line 1586.
 
 ## 4. `delete_mail`
 
@@ -138,7 +135,6 @@ obj.delete_mail(mailIDs)
 - `Unknown error: Unable to access to local computer`
 - `delete: No internet access.`
 
-**Source:** combined upload, registration beginning at line 1649.
 
 ## 5. `delete_all`
 
@@ -161,4 +157,3 @@ No explicit arguments.
 - `Unknown error: Unable to access to local computer`
 - `delete_all: No internet access.`
 
-**Source:** combined upload, registration beginning at line 1705.

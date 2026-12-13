@@ -1,12 +1,12 @@
 # Grey Hack — SubWallet Intrinsics API Reference
 
-> Source: decompiled `SubWalletIntrinsics` in `Assembly-CSharp.dll`, MVID `1F75A0BD-AD84-4615-9AF1-B8AF38F95011`. All operations refer to the Grey Hack game simulation.
-
 ## Overview
 
-Valid subwallet and computer helper, accessible computer and active network.
+Subwallet operations require valid subwallet and computer helpers, access to the computer, and an active network connection.
 
-**Conventions:** Signatures use the registered intrinsic names and omit the implicit `self` receiver (a `GreyMap` handle). Object creation and public aliases are not established by these classes. Examples assume a valid pre-existing `obj` and are illustrative, not tested. `null` is a possible invalid-receiver/argument result unless otherwise noted; exceptions from delegated calls may also occur. Error strings are not Boolean success values.
+Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Examples use an existing valid `obj`. Object creation and public aliases are outside the scope of this reference.
+
+Invalid receivers or arguments may return `null`. Delegated calls can throw exceptions. Check each method's return values to interpret error strings.
 
 ## Quick reference
 
@@ -57,7 +57,6 @@ result = obj.get_balance_subwallet()
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 552.
 
 ## 2. `set_info`
 
@@ -81,7 +80,6 @@ obj.set_info(info)
 
 - `Error: exceeded maximum of 256 characters`
 
-**Source:** combined upload, registration beginning at line 565.
 
 ## 3. `get_info`
 
@@ -106,7 +104,6 @@ result = obj.get_info()
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 583.
 
 ## 4. `delete_subwallet`
 
@@ -124,7 +121,6 @@ No explicit arguments.
 
 **Returns:** True or False; see shared receiver/argument handling above.
 
-**Source:** combined upload, registration beginning at line 597.
 
 ## 5. `get_user`
 
@@ -149,7 +145,6 @@ result = obj.get_user()
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 609.
 
 ## 6. `check_password`
 
@@ -173,7 +168,6 @@ obj.check_password(password)
 
 - `login_subwallet: the account does not exist.`
 
-**Source:** combined upload, registration beginning at line 619.
 
 ## 7. `mining`
 
@@ -198,7 +192,6 @@ No explicit arguments.
 - `Error: GPU returned corrupted data while performing floating point tests. Unable to start the mining process.`
 - `Hardware error`
 
-**Source:** combined upload, registration beginning at line 637.
 
 ## 8. `last_transaction`
 
@@ -223,7 +216,6 @@ result = obj.last_transaction()
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 708.
 
 ## 9. `wallet_username`
 
@@ -248,4 +240,3 @@ result = obj.wallet_username()
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 732.

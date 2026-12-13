@@ -1,6 +1,8 @@
 # Grey Hack — GUI Intrinsics API Reference
 
-> Unofficial, source-derived GreyScript reference. Based on the supplied decompiled `GuiIntrinsics` class in `Assembly-CSharp.dll` (MVID `1F75A0BD-AD84-4615-9AF1-B8AF38F95011`). Covers all 23 registered intrinsics. No game version was supplied.
+## Overview
+
+Covers 23 registered intrinsics for Grey Hack windows, widgets, and events.
 
 ## Contents
 
@@ -16,7 +18,7 @@
 
 ## Conventions and limits
 
-Signatures below use the exact registered intrinsic names and parameter order. `self` is the receiver map, not an argument normally supplied in object-method syntax. Example method calls are illustrative: the provided class does not expose the maps that bind intrinsics to public GreyScript method names. In particular, `show`, `close`, and `remove` may be aliases. Examples have not been executed in Grey Hack.
+Signatures below use the exact registered intrinsic names and parameter order. `self` is the receiver map, not an argument normally supplied in object-method syntax. Example method calls are illustrative: the provided class does not expose the maps that bind intrinsics to public GreyScript method names. In particular, `show`, `close`, and `remove` may be aliases.
 
 | Constraint | Limit |
 |---|---:|
@@ -566,4 +568,4 @@ The supplied file registers and validates the API, but delegates much of the act
 | `GreyInterpreter.WaitGuiEvent`, `PollGuiEvent` | Event map keys, event types, blocking and closure behavior |
 | GUI map construction / intrinsic bindings | Actual method names, including `show`, `close`, `remove` |
 
-The limits and registered signatures in this reference are directly supported by the supplied class. Usage examples and inferred control semantics are not runtime-tested. This document does not claim to cover other Grey Hack intrinsic classes.
+The limits and registered signatures in this reference are directly supported by the supplied class. This document does not claim to cover other Grey Hack intrinsic classes.

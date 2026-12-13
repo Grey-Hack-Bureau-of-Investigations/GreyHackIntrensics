@@ -1,12 +1,12 @@
 # Grey Hack — CTF Intrinsics API Reference
 
-> Source: decompiled `CTFIntrinsics` in `Assembly-CSharp.dll`, MVID `1F75A0BD-AD84-4615-9AF1-B8AF38F95011`. All operations refer to the Grey Hack game simulation.
-
 ## Overview
 
-Valid player-event helper and existing event; missing helper/event returns null.
+CTF operations require a valid player-event helper and an existing event. Calls return `null` if either is missing.
 
-**Conventions:** Signatures use the registered intrinsic names and omit the implicit `self` receiver (a `GreyMap` handle). Object creation and public aliases are not established by these classes. Examples assume a valid pre-existing `obj` and are illustrative, not tested. `null` is a possible invalid-receiver/argument result unless otherwise noted; exceptions from delegated calls may also occur. Error strings are not Boolean success values.
+Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Examples use an existing valid `obj`. Object creation and public aliases are outside the scope of this reference.
+
+Invalid receivers or arguments may return `null`. Delegated calls can throw exceptions. Check each method's return values to interpret error strings.
 
 ## Quick reference
 
@@ -47,7 +47,6 @@ result = obj.get_description()
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 321.
 
 ## 2. `get_template`
 
@@ -72,7 +71,6 @@ result = obj.get_template()
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 333.
 
 ## 3. `player_success`
 
@@ -90,7 +88,6 @@ No explicit arguments.
 
 **Returns:** True or False; see shared receiver/argument handling above.
 
-**Source:** combined upload, registration beginning at line 345.
 
 ## 4. `get_creator_name`
 
@@ -115,7 +112,6 @@ result = obj.get_creator_name()
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 360.
 
 ## 5. `get_mail_content`
 
@@ -140,4 +136,3 @@ result = obj.get_mail_content()
 print(result)
 ```
 
-**Source:** combined upload, registration beginning at line 372.
