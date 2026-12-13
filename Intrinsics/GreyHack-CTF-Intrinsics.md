@@ -4,7 +4,7 @@
 
 CTF operations require a valid player-event helper and an existing event. Calls return `null` if either is missing.
 
-Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Examples use an existing valid `obj`. Object creation and public aliases are outside the scope of this reference.
+Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Signatures use `obj` for the receiver. Usage examples refer to an existing valid `event`. Object creation and public aliases are outside the scope of this reference.
 
 Invalid receivers or arguments may return `null`. Delegated calls can throw exceptions. Check each method's return values to interpret error strings.
 
@@ -40,11 +40,15 @@ No explicit arguments.
 
 **Returns:** String; see shared receiver/argument handling above.
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.get_description()
-print(result)
+description = event.get_description()
+if description == null then
+    print("No value returned.")
+else
+    print("Event description: " + description)
+end if
 ```
 
 
@@ -64,11 +68,15 @@ No explicit arguments.
 
 **Returns:** String; see shared receiver/argument handling above.
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.get_template()
-print(result)
+template = event.get_template()
+if template == null then
+    print("No value returned.")
+else
+    print("Event template: " + template)
+end if
 ```
 
 
@@ -105,11 +113,15 @@ No explicit arguments.
 
 **Returns:** String; see shared receiver/argument handling above.
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.get_creator_name()
-print(result)
+creator = event.get_creator_name()
+if creator == null then
+    print("No value returned.")
+else
+    print("Event creator: " + creator)
+end if
 ```
 
 
@@ -129,10 +141,14 @@ No explicit arguments.
 
 **Returns:** String; see shared receiver/argument handling above.
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.get_mail_content()
-print(result)
+mailContent = event.get_mail_content()
+if mailContent == null then
+    print("No value returned.")
+else
+    print("Event mail: " + mailContent)
+end if
 ```
 

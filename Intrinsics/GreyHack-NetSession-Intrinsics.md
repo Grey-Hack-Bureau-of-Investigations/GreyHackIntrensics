@@ -4,7 +4,7 @@
 
 NetSession operations require a valid network-session helper. Calls return `null` if the receiver is missing or invalid.
 
-Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Examples use an existing valid `obj`. Object creation and public aliases are outside the scope of this reference.
+Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Signatures use `obj` for the receiver. Usage examples refer to an existing valid `session`. Object creation and public aliases are outside the scope of this reference.
 
 Invalid receivers or arguments may return `null`. Delegated calls can throw exceptions. Check each method's return values to interpret error strings.
 
@@ -59,11 +59,15 @@ No explicit arguments.
 
 **Returns:** Number; see shared receiver/argument handling above.
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.get_num_users()
-print(result)
+userCount = session.get_num_users()
+if userCount == null then
+    print("No value returned.")
+else
+    print("Users: " + userCount)
+end if
 ```
 
 
@@ -83,11 +87,15 @@ No explicit arguments.
 
 **Returns:** Number; see shared receiver/argument handling above.
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.get_num_portforward()
-print(result)
+ruleCount = session.get_num_portforward()
+if ruleCount == null then
+    print("No value returned.")
+else
+    print("Port forwarding rules: " + ruleCount)
+end if
 ```
 
 
@@ -107,11 +115,15 @@ No explicit arguments.
 
 **Returns:** Number; see shared receiver/argument handling above.
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.get_num_conn_gateway()
-print(result)
+connectionCount = session.get_num_conn_gateway()
+if connectionCount == null then
+    print("No value returned.")
+else
+    print("Gateway connections: " + connectionCount)
+end if
 ```
 
 
@@ -131,11 +143,19 @@ No explicit arguments.
 
 **Returns:** True or False; see shared receiver/argument handling above.
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.is_any_active_user()
-print(result)
+activeUser = session.is_any_active_user()
+if activeUser == null then
+    print("Status unavailable.")
+else if activeUser == true then
+    print("A user is active.")
+else if activeUser == false then
+    print("No users are active.")
+else
+    print(activeUser)
+end if
 ```
 
 
@@ -155,11 +175,19 @@ No explicit arguments.
 
 **Returns:** True or False; see shared receiver/argument handling above.
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.is_root_active_user()
-print(result)
+activeRoot = session.is_root_active_user()
+if activeRoot == null then
+    print("Status unavailable.")
+else if activeRoot == true then
+    print("A root user is active.")
+else if activeRoot == false then
+    print("No root user is active.")
+else
+    print(activeRoot)
+end if
 ```
 
 

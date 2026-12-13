@@ -4,7 +4,7 @@
 
 All five mail methods require an associated computer and an active network connection. They share a cooldown of unspecified duration. The methods use the mail helper without checking whether it is `null`.
 
-Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Examples use an existing valid `obj`. Object creation and public aliases are outside the scope of this reference.
+Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Signatures use `obj` for the receiver. Usage examples refer to an existing valid `mailbox`. Object creation and public aliases are outside the scope of this reference.
 
 Invalid receivers or arguments may return `null`. Delegated calls can throw exceptions. Check each method's return values to interpret error strings.
 
@@ -45,11 +45,20 @@ No explicit arguments.
 - `Unknown error: Unable to access to local computer`
 - `fetch: No internet access.`
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.fetch()
-print(result)
+summaries = mailbox.fetch()
+if typeof(summaries) == "list" then
+    if summaries.len == 0 then print("Inbox is empty.")
+    for summary in summaries
+        print(summary)
+    end for
+else if summaries == null then
+    print("No response received.")
+else
+    print(summaries)
+end if
 ```
 
 
@@ -76,11 +85,21 @@ obj.read(mailIDs)
 - `Unknown error: Unable to access to local computer`
 - `read: No internet access.`
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.read(["mail-id"])
-print(result)
+// Set mailId to the MailID shown in a mailbox summary.
+conversations = mailbox.read([mailId])
+if typeof(conversations) == "list" then
+    if conversations.len == 0 then print("No conversations returned.")
+    for conversation in conversations
+        print(conversation)
+    end for
+else if conversations == null then
+    print("No response received.")
+else
+    print(conversations)
+end if
 ```
 
 

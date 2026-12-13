@@ -4,7 +4,7 @@
 
 Subwallet operations require valid subwallet and computer helpers, access to the computer, and an active network connection.
 
-Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Examples use an existing valid `obj`. Object creation and public aliases are outside the scope of this reference.
+Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Signatures use `obj` for the receiver. Usage examples refer to an existing valid `subwallet`. Object creation and public aliases are outside the scope of this reference.
 
 Invalid receivers or arguments may return `null`. Delegated calls can throw exceptions. Check each method's return values to interpret error strings.
 
@@ -50,11 +50,15 @@ No explicit arguments.
 
 - `get_balance: The account does not exist.`
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.get_balance_subwallet()
-print(result)
+balance = subwallet.get_balance_subwallet()
+if balance == null then
+    print("No value returned.")
+else
+    print("Balance: " + balance)
+end if
 ```
 
 
@@ -97,11 +101,15 @@ No explicit arguments.
 
 **Returns:** String; see shared receiver/argument handling above.
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.get_info()
-print(result)
+accountInfo = subwallet.get_info()
+if accountInfo == null then
+    print("No value returned.")
+else
+    print("Subwallet information: " + accountInfo)
+end if
 ```
 
 
@@ -138,11 +146,15 @@ No explicit arguments.
 
 **Returns:** String; see shared receiver/argument handling above.
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.get_user()
-print(result)
+accountUser = subwallet.get_user()
+if accountUser == null then
+    print("No value returned.")
+else
+    print("Subwallet user: " + accountUser)
+end if
 ```
 
 
@@ -209,11 +221,19 @@ No explicit arguments.
 
 **Returns:** List, False; see shared receiver/argument handling above.
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.last_transaction()
-print(result)
+transaction = subwallet.last_transaction()
+if typeof(transaction) == "list" then
+    print("Destination: " + transaction[0])
+    print("Amount: " + transaction[1])
+    print("Date: " + transaction[3])
+else if transaction == false then
+    print("No transaction history is available.")
+else
+    print("Transaction lookup returned no result.")
+end if
 ```
 
 
@@ -233,10 +253,14 @@ No explicit arguments.
 
 **Returns:** String; see shared receiver/argument handling above.
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.wallet_username()
-print(result)
+walletUser = subwallet.wallet_username()
+if walletUser == null then
+    print("No value returned.")
+else
+    print("Wallet username: " + walletUser)
+end if
 ```
 

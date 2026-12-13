@@ -4,7 +4,7 @@
 
 Coin operations require valid coin and computer helpers, access to the computer, and an active network connection.
 
-Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Examples use an existing valid `obj`. Object creation and public aliases are outside the scope of this reference.
+Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Signatures use `obj` for the receiver. Usage examples refer to an existing valid `coin`. Object creation and public aliases are outside the scope of this reference.
 
 Invalid receivers or arguments may return `null`. Delegated calls can throw exceptions. Check each method's return values to interpret error strings.
 
@@ -90,11 +90,15 @@ No explicit arguments.
 
 **Returns:** String; see shared receiver/argument handling above.
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.get_address()
-print(result)
+address = coin.get_address()
+if address == null then
+    print("No value returned.")
+else
+    print("Coin address: " + address)
+end if
 ```
 
 
@@ -145,11 +149,18 @@ obj.get_subwallet(subWalletUser)
 
 - `get_subwallet: The account does not exist`
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.get_subwallet("exampleuser")
-print(result)
+// Set username to the in-game subwallet account name.
+subwallet = coin.get_subwallet(username)
+if subwallet == null then
+    print("Account lookup returned no result.")
+else if typeof(subwallet) == "string" then
+    print(subwallet)
+else
+    print("Subwallet information: " + subwallet.get_info())
+end if
 ```
 
 
@@ -186,11 +197,15 @@ No explicit arguments.
 
 **Returns:** Number; see shared receiver/argument handling above.
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.get_cycle_mining()
-print(result)
+cycleHours = coin.get_cycle_mining()
+if cycleHours == null then
+    print("No value returned.")
+else
+    print("Mining cycle (hours): " + cycleHours)
+end if
 ```
 
 
@@ -234,11 +249,15 @@ No explicit arguments.
 
 **Returns:** Number; see shared receiver/argument handling above.
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.get_reward()
-print(result)
+reward = coin.get_reward()
+if reward == null then
+    print("No value returned.")
+else
+    print("Mining reward: " + reward)
+end if
 ```
 
 
@@ -282,11 +301,15 @@ No explicit arguments.
 
 **Returns:** Number; see shared receiver/argument handling above.
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.get_mined_coins()
-print(result)
+mined = coin.get_mined_coins()
+if mined == null then
+    print("No value returned.")
+else
+    print("Coins mined: " + mined)
+end if
 ```
 
 

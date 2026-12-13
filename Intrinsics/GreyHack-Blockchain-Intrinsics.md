@@ -4,7 +4,7 @@
 
 Blockchain operations require a valid blockchain library helper, access to its computer, and an active network connection.
 
-Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Examples use an existing valid `obj`. Object creation and public aliases are outside the scope of this reference.
+Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Signatures use `obj` for the receiver. Usage examples refer to an existing valid `blockchain`. Object creation and public aliases are outside the scope of this reference.
 
 Invalid receivers or arguments may return `null`. Delegated calls can throw exceptions. Check each method's return values to interpret error strings.
 
@@ -79,11 +79,18 @@ obj.get_coin(coinName, user, password)
 - `get_coin: No internet access.`
 - `get_coin: Incorrect user/password`
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.get_coin("examplecoin", "user", "password")
-print(result)
+// Set coinName and supply your in-game account credentials.
+coin = blockchain.get_coin(coinName, username, password)
+if coin == null then
+    print("Account lookup returned no result.")
+else if typeof(coin) == "string" then
+    print(coin)
+else
+    print("Coin address: " + coin.get_address())
+end if
 ```
 
 

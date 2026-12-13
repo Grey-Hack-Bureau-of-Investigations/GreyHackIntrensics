@@ -6,7 +6,7 @@ Package operations require a valid AptClient helper and access to its computer. 
 
 Official package paths exclude `metaxploit.so`, `crypto.so`, and `librshell.so`.
 
-Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Examples use an existing valid `obj`. Object creation and public aliases are outside the scope of this reference.
+Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Signatures use `obj` for the receiver. Usage examples refer to an existing valid `aptClient`. Object creation and public aliases are outside the scope of this reference.
 
 Invalid receivers or arguments may return `null`. Delegated calls can throw exceptions. Check each method's return values to interpret error strings.
 
@@ -56,11 +56,19 @@ obj.check_upgrade(filePath)
 - `apt folder content does not exist in the server`
 - `/etc/apt/aptcache.bin content is malformed. `
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.check_upgrade("/lib/libssh.so")
-print(result)
+upgradeAvailable = aptClient.check_upgrade("/lib/libssh.so")
+if upgradeAvailable == null then
+    print("Status unavailable.")
+else if upgradeAvailable == true then
+    print("An update is available.")
+else if upgradeAvailable == false then
+    print("No update is available.")
+else
+    print(upgradeAvailable)
+end if
 ```
 
 
@@ -199,11 +207,15 @@ obj.search(search)
 - `/etc/apt/aptcache.bin is not a valid apt cache. `
 - `/etc/apt/aptcache.bin content is malformed. `
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.search("ssh")
-print(result)
+matches = aptClient.search("ssh")
+if matches == null then
+    print("No value returned.")
+else
+    print("Search results for ssh: " + matches)
+end if
 ```
 
 
@@ -232,10 +244,14 @@ obj.show(repository)
 - `/etc/apt/aptcache.bin is not a valid apt cache. `
 - `/etc/apt/aptcache.bin content is malformed. `
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.show("official_server")
-print(result)
+packages = aptClient.show("official_server")
+if packages == null then
+    print("No value returned.")
+else
+    print("Official repository packages: " + packages)
+end if
 ```
 

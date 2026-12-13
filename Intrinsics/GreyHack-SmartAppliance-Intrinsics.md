@@ -4,7 +4,7 @@
 
 Smart appliance operations require a valid helper, access to its computer, an active network connection, and a working device.
 
-Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Examples use an existing valid `obj`. Object creation and public aliases are outside the scope of this reference.
+Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Signatures use `obj` for the receiver. Usage examples refer to an existing valid `appliance`. Object creation and public aliases are outside the scope of this reference.
 
 Invalid receivers or arguments may return `null`. Delegated calls can throw exceptions. Check each method's return values to interpret error strings.
 
@@ -40,11 +40,15 @@ No explicit arguments.
 
 **Returns:** String; see shared receiver/argument handling above.
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.model()
-print(result)
+modelName = appliance.model()
+if modelName == null then
+    print("No value returned.")
+else
+    print("Appliance model: " + modelName)
+end if
 ```
 
 

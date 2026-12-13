@@ -4,7 +4,7 @@
 
 MetaLib operations require a valid MetaLib helper. Some methods also require access to the underlying file. Status checks vary by method.
 
-Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Examples use an existing valid `obj`. Object creation and public aliases are outside the scope of this reference.
+Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Signatures use `obj` for the receiver. Usage examples refer to an existing valid `library`. Object creation and public aliases are outside the scope of this reference.
 
 Invalid receivers or arguments may return `null`. Delegated calls can throw exceptions. Check each method's return values to interpret error strings.
 
@@ -40,11 +40,15 @@ No explicit arguments.
 
 **Returns:** String; see shared receiver/argument handling above.
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.lib_name()
-print(result)
+libraryName = library.lib_name()
+if libraryName == null then
+    print("No value returned.")
+else
+    print("Library name: " + libraryName)
+end if
 ```
 
 
@@ -64,11 +68,15 @@ No explicit arguments.
 
 **Returns:** String; see shared receiver/argument handling above.
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.version()
-print(result)
+version = library.version()
+if version == null then
+    print("No value returned.")
+else
+    print("Library version: " + version)
+end if
 ```
 
 
@@ -122,11 +130,20 @@ obj.is_patched(getdate = 0)
 
 - `Error: The file must be a library`
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.is_patched(1)
-print(result)
+// Set patchNumber to the patch identifier to check.
+patched = library.is_patched(patchNumber)
+if patched == null then
+    print("Status unavailable.")
+else if patched == true then
+    print("Patch is applied.")
+else if patched == false then
+    print("Patch is absent.")
+else
+    print(patched)
+end if
 ```
 
 

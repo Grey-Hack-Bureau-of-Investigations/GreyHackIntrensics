@@ -4,7 +4,7 @@
 
 Wallet operations require valid wallet and computer helpers, access to the computer, and an active network connection.
 
-Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Examples use an existing valid `obj`. Object creation and public aliases are outside the scope of this reference.
+Signatures use registered names and omit the implicit `self` receiver, a `GreyMap` handle. Signatures use `obj` for the receiver. Usage examples refer to an existing valid `wallet`. Object creation and public aliases are outside the scope of this reference.
 
 Invalid receivers or arguments may return `null`. Delegated calls can throw exceptions. Check each method's return values to interpret error strings.
 
@@ -52,11 +52,20 @@ No explicit arguments.
 
 - `Error: wallet does not exist/incorrect credentials.`
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.list_coins()
-print(result)
+ownedCoins = wallet.list_coins()
+if typeof(ownedCoins) == "list" then
+    if ownedCoins.len == 0 then print("The wallet has no coins.")
+    for coinName in ownedCoins
+        print(coinName)
+    end for
+else if ownedCoins == null then
+    print("No response received.")
+else
+    print(ownedCoins)
+end if
 ```
 
 
@@ -76,11 +85,20 @@ No explicit arguments.
 
 **Returns:** List of strings; see shared receiver/argument handling above.
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.list_global_coins()
-print(result)
+availableCoins = wallet.list_global_coins()
+if typeof(availableCoins) == "list" then
+    if availableCoins.len == 0 then print("No coins are listed.")
+    for coinName in availableCoins
+        print(coinName)
+    end for
+else if availableCoins == null then
+    print("No response received.")
+else
+    print(availableCoins)
+end if
 ```
 
 
@@ -107,11 +125,16 @@ obj.get_balance(coinName)
 - `Error: wallet does not exist/incorrect credentials.`
 - `get_balance: wallet does not have coins in the selected currency`
 
-**Illustrative GreyScript usage**
+**Usage**
 
 ```text
-result = obj.get_balance("examplecoin")
-print(result)
+// Set coinName to a coin returned by wallet.list_coins().
+balance = wallet.get_balance(coinName)
+if balance == null then
+    print("Balance unavailable.")
+else
+    print("Balance or account message: " + balance)
+end if
 ```
 
 
