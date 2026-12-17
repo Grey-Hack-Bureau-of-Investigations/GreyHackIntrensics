@@ -77,8 +77,8 @@ All widget types support `set_visible`. Only Row and Column support child widget
 | Input / Password | String | Up to 256 UTF-16 units; no CR or LF |
 | TextArea | String | Up to 2,000 UTF-16 units; multiline allowed |
 | Checkbox | Number | Converted to 0 or 1 using boolean conversion |
-| Dropdown | Number | Integer index 0 to item count minus 1; 0 if empty |
-| List | Number | Integer index 0 to item count minus 1; -1 for no selection |
+| Dropdown | Number | Integer index 0 to (len(item)-1); 0 if empty |
+| List | Number | Integer index 0 to (len(item)-1); -1 for no selection |
 | Progress | Number | 0 through 1 inclusive |
 
 Invalid argument types can return an error string during creation; invalid values that pass type conversion throw a runtime exception. Progress values are not clamped.
